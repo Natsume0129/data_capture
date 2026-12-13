@@ -1,6 +1,6 @@
 # 情景表情数据采集软件
 
-[English](README.md) | 中文 | [日本語](README.ja.md)
+[仓库首页](README.md) | [English](README.en.md) | 中文 | [日本語](README.ja.md)
 
 本实验分为两部分。情景对白采集从根目录运行 `./run.ps1`；单一表情采集请参阅 [v2 安装与启动说明](datacapture_v2/README.md)。
 

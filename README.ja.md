@@ -4,7 +4,7 @@
 
 元動画は保持し、同じフォルダーに `元ファイル名_trimmed.mp4` と `annotations.csv`（出力ファイル名・出力先フォルダー・分類）を保存します。`.video_annotations.json` は再開用です。D は元動画を削除しませんが、その項目の生成済み動画と CSV 行を除去します。最初の表示ではローカル一時プレビューを作成します。出力完了とエラーの解消を確認してからターミナルで Ctrl+C を押してください。同じフォルダーへの同時起動や処理中の Excel による CSV オープンは避けてください。FFmpeg を指定する場合は `./run_annotation.ps1 -FFmpeg "C:\ffmpeg\bin\ffmpeg.exe"` を使用します。
 
-[English](README.md) | [中文](README.zh-CN.md) | 日本語
+[トップ](README.md) | [English](README.en.md) | [中文](README.zh-CN.md) | 日本語
 
 実験は2つのパートに分かれています。シナリオの台詞を収録するには、このフォルダーで `./run.ps1` を実行してください。単一表情の収録には [v2 の起動手順](datacapture_v2/README.ja.md)を参照してください。
 
