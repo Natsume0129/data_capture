@@ -1,0 +1,209 @@
+{
+  "format": "scene_dialogue_v1",
+  "name": "Wry Smiles and Social Expressions: Round 1/5 (11 Scenes)",
+  "language": "en-US",
+  "translation_source": "combined_all_smile_scenarios_55_zh.json",
+  "translation_note": "Scene IDs, image paths, dialogue counts and order match the Chinese and Japanese versions. Original Japanese teacher lines remain in source_line_original_ja. Notes on Japanese wordplay and specific terms are retained with the relevant scenes; no replacement jokes have been invented.",
+  "sources": [
+    {
+      "file": "combined_bitter_smile_teacher_scenarios_ja.json",
+      "name": "Everyday Wry Smiles and Teacher Examples (35 Scenes)",
+      "scene_count": 35
+    },
+    {
+      "file": "everyday_social_smiles_20_ja.json",
+      "name": "Everyday Wry Smiles and Social Smiles (20 Scenes)",
+      "scene_count": 20
+    }
+  ],
+  "scenes": [
+    {
+      "id": "bitter_001_izakaya_unpaid_bill",
+      "title": "A friend forgets to pay at the izakaya",
+      "overview": "You are eating with a friend you have not seen in a while at an ordinary izakaya. Several dishes are on the table. Your friend raises a glass and talks to you while looking at you.",
+      "purpose": "Wry smile｜After eating quite a lot and getting ready to leave, your friend realizes the bill has not been paid",
+      "image": "illustrations/natural_bitter_smile_scenarios/scene_001_izakaya_wallet.png",
+      "dialogues": [
+        "Come on, it's been ages. Let's take our time and have a drink.",
+        "I'm starting to feel a bit full.",
+        "Ah, I think I'm a little tipsy. Shall we head home soon?",
+        "Oh, wait. I don't think we've paid yet. Didn't you pay?"
+      ]
+    },
+    {
+      "id": "bitter_006_izakaya_extra_orders",
+      "title": "Remembering the extra dishes after getting full",
+      "overview": "You and a friend are eating at an ordinary izakaya. You have shared several dishes and are nearly ready to finish your meal. Your friend, sitting across from you, looks at you and starts talking.",
+      "purpose": "Wry smile｜Only after both of you are full do you learn that more dishes are still on the way",
+      "image": "illustrations/natural_bitter_smile_scenarios/scene_001_izakaya_wallet.png",
+      "dialogues": [
+        "Are you full? I'm about done.",
+        "Shall we get going, then?",
+        "Oh, wait. I ordered a few more things just now. Hang on.",
+        "Sorry, I think I ordered too much. Can you eat a bit more when it comes?"
+      ]
+    },
+    {
+      "id": "bitter_002_station_wrong_way",
+      "title": "Following a friend in a circle back to the station",
+      "overview": "You and a friend leave the station to go to a restaurant. Your friend says they have been there before and leads the way. After walking for over ten minutes, you come upon a familiar station entrance.",
+      "purpose": "Wry smile｜Your confident friend leads you straight back to the station you started from",
+      "image": "illustrations/natural_bitter_smile_scenarios/scene_002_station_wrong_way.png",
+      "dialogues": [
+        "This way. I've been here before. No need for a map.",
+        "Huh, didn't we pass this convenience store a moment ago?",
+        "...How did we end up back at the station?",
+        "Could you check the map after all? My phone's almost out of battery."
+      ]
+    },
+    {
+      "id": "bitter_003_mixed_reports",
+      "title": "A friend mixes two reports together",
+      "overview": "Before a meeting, you print two reports with different contents and leave them on a table in the lab while you get a drink. When you return, your friend has arranged the papers into a single stack and is handing it to you.",
+      "purpose": "Wry smile｜A friend tries to help by tidying up, but mixes two different reports together",
+      "image": "illustrations/natural_bitter_smile_scenarios/scene_003_mixed_reports.png",
+      "dialogues": [
+        "The papers got scattered. I saw them on the floor, so I picked them up and put them in page order for you.",
+        "Some had the same page numbers, so I put those together.",
+        "Oh, they're two different reports? I thought you'd printed the same thing twice.",
+        "The professor will be here any minute. I'll go save us seats. Come over once you've sorted them out."
+      ]
+    },
+    {
+      "id": "bitter_004_hobby_group_presentation",
+      "title": "A friend volunteers you for the next presentation",
+      "overview": "A small hobby meetup that you and a friend attend has just ended. While others pack up to leave, your friend comes over with a phone and starts talking about the next event.",
+      "purpose": "Wry smile｜A friend agrees on your behalf that you will give a talk, without asking you first",
+      "image": "illustrations/natural_bitter_smile_scenarios/scene_004_hobby_group_presentation.png",
+      "dialogues": [
+        "They were looking for someone to talk about a movie at the next meetup, so I suggested you.",
+        "I thought it would just be a few words, so I said yes for you.",
+        "But I just got a message saying they'd prefer about ten minutes, with slides.",
+        "Sorry, should I have asked you first?"
+      ]
+    },
+    {
+      "id": "bitter_005_matcha_preference",
+      "title": "A friend remembers your taste backwards",
+      "overview": "A friend comes to your home and takes two new desserts out of a bag, bought at a convenience store on the way. You previously told your friend that you do not particularly like matcha.",
+      "purpose": "Wry smile｜A friend remembers the flavor you mentioned, but confuses liking it with disliking it",
+      "image": "illustrations/natural_bitter_smile_scenarios/scene_005_matcha_preference.png",
+      "dialogues": [
+        "I saw this new dessert and brought some for you.",
+        "You mentioned matcha before, so I made a point of choosing the matcha flavor.",
+        "Oh, you don't like it? Sorry, all I remembered was the word matcha.",
+        "On the way here, I was feeling pretty pleased with myself for remembering."
+      ]
+    },
+    {
+      "id": "teacher_slide_001",
+      "title": "A friend urges you to eat a fish that looks like a pufferfish",
+      "overview": "You and a friend are fishing on a harbor breakwater. Your friend has caught a fish with a round head and spots on its body and is showing it to you.",
+      "purpose": "Wry smile｜The fish's appearance does not match your friend's confidence",
+      "image": "illustrations/teacher_examples/originals/image1.jpg",
+      "dialogues": [
+        "The fish are biting pretty well today.",
+        "Since we've caught it, let's cook it for dinner tonight.",
+        "This definitely isn't a pufferfish! Eat up!"
+      ],
+      "source_slide": 1,
+      "source_line": "This definitely isn't a pufferfish! Eat up!",
+      "teacher_dialogue_index": 3,
+      "dialogue_origins": [
+        "added",
+        "added",
+        "teacher"
+      ],
+      "source_visual_group": "teacher_01_fishing",
+      "source_line_original_ja": "これ絶対ふぐちゃうって！食おうぜ"
+    },
+    {
+      "id": "teacher_slide_002",
+      "title": "A homemade fish pie for your birthday",
+      "overview": "On your birthday, you visit a close friend at their home. Your friend serves you a large pie with a fish's head and tail sticking out. Parts of the surface are burnt black.",
+      "purpose": "Warmth, wry smile｜The birthday gesture is mixed with the appearance of the food",
+      "image": "illustrations/teacher_examples/originals/image2.jpg",
+      "dialogues": [
+        "I put a lot of care into making this for today.",
+        "Happy birthday! It's a little something from me."
+      ],
+      "source_slide": 2,
+      "source_line": "Happy birthday! It's a little something from me.",
+      "teacher_dialogue_index": 2,
+      "dialogue_origins": [
+        "added",
+        "teacher"
+      ],
+      "source_visual_group": "teacher_02_fish_pie",
+      "adaptation_note": "The original Japanese spelling \"気持\" was completed to \"気持ち\".",
+      "source_line_original_ja": "お誕生日おめでとう！わたしからの気持"
+    },
+    {
+      "id": "teacher_slide_003",
+      "title": "A neighbor suddenly asks about your favorite resistor",
+      "overview": "You are chatting with a man who lives nearby at the entrance to your apartment building. He has long hair streaked with gray, and his white T-shirt says \"Aum Shinrikyo.\"",
+      "purpose": "Confusion, social response｜Responding to an unexpected question",
+      "image": "illustrations/teacher_examples/originals/image3.jpg",
+      "dialogues": [
+        "By the way, can I ask you something?",
+        "Do you have a favorite resistor?"
+      ],
+      "source_slide": 3,
+      "source_line": "Do you have a favorite resistor?",
+      "teacher_dialogue_index": 2,
+      "dialogue_origins": [
+        "added",
+        "teacher"
+      ],
+      "source_visual_group": "teacher_03_neighbor",
+      "source_line_original_ja": "好きな抵抗器ってあります？"
+    },
+    {
+      "id": "teacher_slide_004",
+      "title": "A smell in the elevator",
+      "overview": "You and a coworker are riding the office elevator. Just before the doors open, your coworker suddenly pinches their nose and looks at you.",
+      "purpose": "Social response, wry smile｜Someone brings up a smell in a confined space",
+      "image": "illustrations/teacher_examples/originals/image4.jpg",
+      "dialogues": [
+        "Huh, do you smell something?",
+        "Is that... a fart...?"
+      ],
+      "source_slide": 4,
+      "source_line": "Is that... a fart...?",
+      "teacher_dialogue_index": 2,
+      "dialogue_origins": [
+        "added",
+        "teacher"
+      ],
+      "source_visual_group": "teacher_04_elevator_odor",
+      "source_line_original_ja": "なんか…オナラ臭くない…?"
+    },
+    {
+      "id": "teacher_slide_005",
+      "title": "The owner of a closing restaurant thanks you",
+      "overview": "You have heard that today is the last day of business at a restaurant you often visit, so you come for one last meal. The owner, who has run the place for years, hands you your usual set meal across the counter.",
+      "purpose": "Warmth, bitterness｜Saying goodbye to a familiar restaurant",
+      "image": "illustrations/teacher_examples/originals/image5.jpg",
+      "dialogues": [
+        "Here you go. Your usual is ready.",
+        "Thank you for coming here all these years..."
+      ],
+      "source_slide": 5,
+      "source_line": "Thank you for coming here all these years...",
+      "teacher_dialogue_index": 2,
+      "dialogue_origins": [
+        "added",
+        "teacher"
+      ],
+      "source_visual_group": "teacher_05_closing_diner",
+      "source_line_original_ja": "今まで来てくれてありがとねぇ…"
+    }
+  ],
+  "source_file": "combined_all_smile_scenarios_55_en.json",
+  "round_index": 1,
+  "round_count": 5,
+  "source_scene_range": [
+    1,
+    11
+  ]
+}

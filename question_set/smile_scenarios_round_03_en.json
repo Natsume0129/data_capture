@@ -1,0 +1,248 @@
+{
+  "format": "scene_dialogue_v1",
+  "name": "Wry Smiles and Social Expressions: Round 3/5 (11 Scenes)",
+  "language": "en-US",
+  "translation_source": "combined_all_smile_scenarios_55_zh.json",
+  "translation_note": "Scene IDs, image paths, dialogue counts and order match the Chinese and Japanese versions. Original Japanese teacher lines remain in source_line_original_ja. Notes on Japanese wordplay and specific terms are retained with the relevant scenes; no replacement jokes have been invented.",
+  "sources": [
+    {
+      "file": "combined_bitter_smile_teacher_scenarios_ja.json",
+      "name": "Everyday Wry Smiles and Teacher Examples (35 Scenes)",
+      "scene_count": 35
+    },
+    {
+      "file": "everyday_social_smiles_20_ja.json",
+      "name": "Everyday Wry Smiles and Social Smiles (20 Scenes)",
+      "scene_count": 20
+    }
+  ],
+  "scenes": [
+    {
+      "id": "teacher_slide_017",
+      "title": "A sudden pufferfish pun while fishing",
+      "overview": "You and a friend are fishing at a harbor. Your friend holds up a fish that looks like a pufferfish, looks at it for a moment, then turns to you as if something has just occurred to them.",
+      "purpose": "Amusement, wry smile｜Responding to an unexpected pun",
+      "image": "illustrations/teacher_examples/originals/image1.jpg",
+      "dialogues": [
+        "I bet this pufferfish never thought it would get caught.",
+        "An unfortunate pufferfish!"
+      ],
+      "source_slide": 17,
+      "source_line": "An unfortunate pufferfish!",
+      "teacher_dialogue_index": 2,
+      "dialogue_origins": [
+        "added",
+        "teacher"
+      ],
+      "source_visual_group": "teacher_01_fishing",
+      "translation_note": "The original \"不遇なフグ！\" is a Japanese pun on \"fuguu\" (unfortunate) and \"fugu\" (pufferfish). The English retains the meaning but cannot preserve this Japanese sound-based pun; no replacement English joke is introduced.",
+      "source_line_original_ja": "不遇なフグ！"
+    },
+    {
+      "id": "teacher_slide_018",
+      "title": "A friend asks your opinion on fish-pie ingredients",
+      "overview": "At home, your friend serves you a pie with a whole fish inside. As you face the pie with its burnt-black surface, your friend asks what ingredients to use next time.",
+      "purpose": "Wry smile｜Before asking what you think of the food, your friend discusses ingredients for next time",
+      "image": "illustrations/teacher_examples/originals/image2.jpg",
+      "dialogues": [
+        "I want to try a different fish next time.",
+        "Which do you think would work better, horse mackerel or herring?"
+      ],
+      "source_slide": 18,
+      "source_line": "Which do you think would work better, horse mackerel or herring?",
+      "teacher_dialogue_index": 2,
+      "dialogue_origins": [
+        "added",
+        "teacher"
+      ],
+      "source_visual_group": "teacher_02_fish_pie",
+      "source_line_original_ja": "アジとニシンとどっちが合うと思う？"
+    },
+    {
+      "id": "teacher_slide_019",
+      "title": "The answer you get when asking about the T-shirt",
+      "overview": "You are chatting with a man at the entrance to your apartment building. His white T-shirt says \"Aum Shinrikyo.\" This catches your attention, so you ask him what the words mean.",
+      "purpose": "Confusion, wry smile｜The writing in front of you does not match his explanation",
+      "image": "illustrations/teacher_examples/originals/image3.jpg",
+      "dialogues": [
+        "Oh, you mean this T-shirt?",
+        "No! I mean the bird, a parrot!"
+      ],
+      "source_slide": 19,
+      "source_line": "No! I mean the bird, a parrot!",
+      "teacher_dialogue_index": 2,
+      "dialogue_origins": [
+        "added",
+        "teacher"
+      ],
+      "source_visual_group": "teacher_03_neighbor",
+      "translation_note": "Japanese \"オウム\" can mean parrot and also appears in the name \"オウム真理教\" (Aum Shinrikyo). The English words do not share this lexical connection.",
+      "source_line_original_ja": "違うよ！鳥のオウムだよ！"
+    },
+    {
+      "id": "teacher_slide_020",
+      "title": "A meal for your anniversary together",
+      "overview": "You and someone close to you are spending your shared anniversary at home. They have prepared a large pie with a fish's head and tail sticking out. Parts of the surface are burnt black.",
+      "purpose": "Warmth, wry smile｜The thought behind an anniversary meal and the food's appearance",
+      "image": "illustrations/teacher_examples/originals/image2.jpg",
+      "dialogues": [
+        "I wanted to put real care into cooking something myself today.",
+        "Because today's our anniversary... right!"
+      ],
+      "source_slide": 20,
+      "source_line": "Because today's our anniversary... right!",
+      "teacher_dialogue_index": 2,
+      "dialogue_origins": [
+        "added",
+        "teacher"
+      ],
+      "source_visual_group": "teacher_02_fish_pie",
+      "source_line_original_ja": "今日は二人の記念日だから…ね！"
+    },
+    {
+      "id": "teacher_slide_021",
+      "title": "Staring at the words on a T-shirt",
+      "overview": "You are chatting with a man at the entrance to your apartment building. Intrigued by the words \"Aum Shinrikyo\" on his T-shirt, you find yourself staring at them for a while.",
+      "purpose": "Embarrassment, wry smile｜Your gaze while reading is mistaken for something else",
+      "image": "illustrations/teacher_examples/originals/image3.jpg",
+      "dialogues": [
+        "Hey! Where are you looking?!"
+      ],
+      "source_slide": 21,
+      "source_line": "Hey! Where are you looking?!",
+      "teacher_dialogue_index": 1,
+      "dialogue_origins": [
+        "teacher"
+      ],
+      "source_visual_group": "teacher_03_neighbor",
+      "source_line_original_ja": "ちょっとぉ～どこ見てんのよォ！"
+    },
+    {
+      "id": "teacher_slide_022",
+      "title": "A friend makes lots of your favorite curry",
+      "overview": "You have arranged to eat at a friend's home. Your friend brings a large pot of curry with big chunks of vegetables and is about to place it in front of you.",
+      "purpose": "Warmth, wry smile｜Your preference has been remembered, but there is more food than you can finish",
+      "image": "illustrations/teacher_examples/originals/image10.jpg",
+      "dialogues": [
+        "I remember you saying you liked this.",
+        "You like curry, right? I made loads!"
+      ],
+      "source_slide": 22,
+      "source_line": "You like curry, right? I made loads!",
+      "teacher_dialogue_index": 2,
+      "dialogue_origins": [
+        "added",
+        "teacher"
+      ],
+      "source_visual_group": "teacher_10_large_home_meal",
+      "source_line_original_ja": "カレー，好きだよね！沢山作ったよ！"
+    },
+    {
+      "id": "teacher_slide_023",
+      "title": "A special stew to cheer you up",
+      "overview": "You mentioned feeling tired lately, so a friend has prepared a meal for you at home. The pot contains many ingredients of unusual sizes and colors.",
+      "purpose": "Warmth, wry smile｜A kind attempt to encourage you and an unfamiliar dish",
+      "image": "illustrations/teacher_examples/originals/image10.jpg",
+      "dialogues": [
+        "You said you've been a bit tired lately, so I tried making this.",
+        "It's my special stew! It'll perk you up!"
+      ],
+      "source_slide": 23,
+      "source_line": "It's my special stew! It'll perk you up!",
+      "teacher_dialogue_index": 2,
+      "dialogue_origins": [
+        "added",
+        "teacher"
+      ],
+      "source_visual_group": "teacher_10_large_home_meal",
+      "source_line_original_ja": "私の特製シチュー！元気が出るよ！"
+    },
+    {
+      "id": "teacher_slide_024",
+      "title": "A local man invites you to an event",
+      "overview": "At the entrance to your apartment building, you meet a man you know. His T-shirt says \"Aum Shinrikyo.\" He points toward a nearby building and starts talking to you.",
+      "purpose": "Social response, wry smile｜Being invited to an event you know little about",
+      "image": "illustrations/teacher_examples/originals/image3.jpg",
+      "dialogues": [
+        "Are you free in a little while?",
+        "There's an event over there. Come along!"
+      ],
+      "source_slide": 24,
+      "source_line": "There's an event over there. Come along!",
+      "teacher_dialogue_index": 2,
+      "dialogue_origins": [
+        "added",
+        "teacher"
+      ],
+      "source_visual_group": "teacher_03_neighbor",
+      "source_line_original_ja": "そこでイベントやってるんだけど，来てよ！"
+    },
+    {
+      "id": "teacher_slide_025",
+      "title": "He firmly denies looking like someone",
+      "overview": "You are chatting with a man with long hair and a beard at the entrance to your apartment building. The writing on his T-shirt also catches your attention, and you mention that he looks a little like someone you have seen on television.",
+      "purpose": "Confusion, wry smile｜A casual comment about resemblance meets a strong denial",
+      "image": "illustrations/teacher_examples/originals/image3.jpg",
+      "dialogues": [
+        "Huh? Who do you mean?",
+        "No, I absolutely don't!"
+      ],
+      "source_slide": 25,
+      "source_line": "No, I absolutely don't!",
+      "teacher_dialogue_index": 2,
+      "dialogue_origins": [
+        "added",
+        "teacher"
+      ],
+      "source_visual_group": "teacher_03_neighbor",
+      "source_line_original_ja": "いや，絶対，にてないって！"
+    },
+    {
+      "id": "teacher_slide_026",
+      "title": "Talking with a neighbor about favorite birds",
+      "overview": "You are chatting with a man who lives nearby at the entrance to your apartment building. His white T-shirt says \"Aum Shinrikyo,\" and the conversation turns to birds.",
+      "purpose": "Social response, confusion｜Associations prompted by bird preferences and the writing on his clothing",
+      "image": "illustrations/teacher_examples/originals/image3.jpg",
+      "dialogues": [
+        "Speaking of birds,",
+        "Tell me, what's your favorite bird?"
+      ],
+      "source_slide": 26,
+      "source_line": "Tell me, what's your favorite bird?",
+      "teacher_dialogue_index": 2,
+      "dialogue_origins": [
+        "added",
+        "teacher"
+      ],
+      "source_visual_group": "teacher_03_neighbor",
+      "source_line_original_ja": "好きな鳥教えて？"
+    },
+    {
+      "id": "teacher_slide_027",
+      "title": "A new neighbor introduces himself",
+      "overview": "At the entrance to your apartment building, you meet a man you have never seen before. He has long hair streaked with gray, and his white T-shirt says \"Aum Shinrikyo.\" He starts talking to you.",
+      "purpose": "Social response, confusion｜A first introduction and the other person's appearance",
+      "image": "illustrations/teacher_examples/originals/image3.jpg",
+      "dialogues": [
+        "I'm Akahara! I've just moved in next door!",
+        "It's nice to meet you."
+      ],
+      "source_slide": 27,
+      "source_line": "I'm Akahara! I've just moved in next door!",
+      "teacher_dialogue_index": 1,
+      "dialogue_origins": [
+        "teacher",
+        "added"
+      ],
+      "source_visual_group": "teacher_03_neighbor",
+      "source_line_original_ja": "隣に引っ越してきた赤原です！"
+    }
+  ],
+  "source_file": "combined_all_smile_scenarios_55_en.json",
+  "round_index": 3,
+  "round_count": 5,
+  "source_scene_range": [
+    23,
+    33
+  ]
+}

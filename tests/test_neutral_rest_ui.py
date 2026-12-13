@@ -75,16 +75,6 @@ def neutral_session(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
             self.is_recording = False
             self.current_path = None
 
-    class FakeElapsedClock:
-        def __init__(self):
-            self.elapsed_ms = 0
-
-        def start(self) -> None:
-            self.elapsed_ms = 0
-
-        def elapsed(self) -> int:
-            return self.elapsed_ms
-
     class FakeSplitManager:
         def __init__(self, *_args):
             self.queued = []
@@ -103,7 +93,6 @@ def neutral_session(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
         lambda *_args: QSettings(str(settings_file), QSettings.Format.IniFormat),
     )
     monkeypatch.setattr(ui, "CameraController", FakeCamera)
-    monkeypatch.setattr(ui, "QElapsedTimer", FakeElapsedClock)
     monkeypatch.setattr(ui, "SplitManager", FakeSplitManager)
     monkeypatch.setattr(
         ui,
@@ -127,7 +116,7 @@ def neutral_session(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
             scene_id,
             ordinal,
             f"Scene {scene_id}",
-            (Segment("test-set", scene_id, "S001", 1, "Stimulus", "smile"),),
+            (Segment("test-set", scene_id, "S001", 1, "Stimulus", "smile", scene_dialogue=True),),
         )
 
     scenes = (scene("formal-1", 1), scene("formal-2", 2))
@@ -167,7 +156,8 @@ def neutral_session(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
             settings, split_mode=split_mode, practice_enabled=practice_enabled
         )
         window.settings = harness.settings
-        window.plan = SamplingPlan(scenes, 2, 2, 42, False)
+        count = sum(len(scene.segments) for scene in harness.scenes)
+        window.plan = SamplingPlan(harness.scenes, count, count, 42, False)
         window.practice_scene = practice_scene if practice_enabled else None
         window._begin_session()
         assert not critical_errors
@@ -184,239 +174,166 @@ def neutral_session(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
         app.processEvents()
 
 
-def _complete_current_scene(harness) -> None:
-    window = harness.window
-    assert window.flow_state == "summary"
-    window._advance()
-    assert window.flow_state == "segment"
-    window._advance()
-
-
 def _events(log_path: Path) -> list[dict]:
-    return [
-        json.loads(line) for line in log_path.read_text(encoding="utf-8").splitlines()
-    ]
+    return [json.loads(line) for line in log_path.read_text(encoding="utf-8").splitlines()]
+
+
+def _ready(window):
+    if window.flow_state == "summary":
+        window._advance()
+    if window.flow_state == "dialogue_instruction":
+        assert not window.camera.is_recording
+        window._advance()
+    assert window.flow_state == "response_ready"
+    assert not window.camera.is_recording
+    assert window.current_segment_start_ms is None
+    assert window.experiment.advance_button.text() == window.translator.text("start_response")
 
 
 @pytest.mark.parametrize("split_mode", ["immediate", "deferred"])
-def test_neutral_rest_records_trimmed_clip_and_auto_advances(
-    neutral_session, split_mode: str
-) -> None:
+@pytest.mark.parametrize("format", ["scene_dialogue", "instruction_utterance"])
+def test_space_bounds_each_recording_and_clip_without_neutral(neutral_session, split_mode, format):
     harness = neutral_session
+    first = harness.scenes[0]
+    segment = first.segments[0]
+    if format == "instruction_utterance":
+        segment = replace(segment, instruction="Instruction", utterance="Utterance", scene_dialogue=False)
+    first = replace(first, segments=(segment, replace(segment, segment_id="S002", ordinal=2)))
+    harness.scenes = (first, harness.scenes[1])
     harness.begin(split_mode)
-    window = harness.window
-    camera = harness.camera
+    window, camera = harness.window, harness.camera
     paths = window.session_paths
+    played = []
+    window._play_text = played.append
+    for index, duration in enumerate((4200, 6700)):
+        played.clear()
+        _ready(window)
+        utterance = segment.utterance if segment.is_dialogue else segment.text
+        assert utterance not in played
+        assert len(camera.started_paths) == index
+        camera.duration_ms = 90_000  # Waiting cannot become part of the next raw video.
+        assert window.current_timings == []
+        window.experiment.advance_shortcut.activated.emit()
+        assert window.flow_state == "dialogue_utterance"
+        assert camera.is_recording
+        assert window.current_segment_start_ms == 0
+        assert played[-1] == utterance
+        assert window.experiment.advance_button.text() == window.translator.text("end_response")
+        camera.duration_ms = duration
+        window.experiment.advance_button.click()
+        assert not camera.is_recording
+        rows = window.manifest.rows()
+        assert len(rows) == index + 1
+        assert rows[index]["start_ms"] == 0
+        assert rows[index]["end_ms"] == duration
+        assert rows[index]["duration_ms"] == duration
     assert window.flow_state == "summary"
-    assert window.current_scene is harness.scenes[0]
-    assert camera.started_paths == []
-    assert not window.neutral_rest_timer.isActive()
-
-    _complete_current_scene(harness)
-    assert window.flow_state == "neutral_rest"
-    assert window.scene_index == 0
-    assert window.captured_segments == 1
-    assert window.neutral_clips == 0
-    assert window.neutral_rest_timer.isActive()
-    assert camera.is_recording
-    assert len(camera.started_paths) == 2
-    formal_raw, neutral_raw = camera.started_paths
-    assert neutral_raw != formal_raw
-    assert neutral_raw.parent == paths.raw
-    assert neutral_raw.name == "neutral_after_001_test-set_formal-1.mp4"
-
-    # Emit the same signal as the Space shortcut without showing a window.
-    advances: list[bool] = []
-    window.experiment.advance_clicked.connect(lambda: advances.append(True))
-    assert not window.experiment.advance_button.isEnabled()
-    window.experiment.advance_shortcut.activated.emit()
-    window.experiment.advance_button.click()
-    window._advance()
-    assert advances == []
-    assert window.flow_state == "neutral_rest"
-    assert window.scene_index == 0
-    assert camera.stopped_paths == [formal_raw]
-
-    window.neutral_rest_clock.elapsed_ms = 9501
-    window.neutral_rest_timer.timeout.emit()
-    assert window.flow_state == "neutral_rest"
-    assert window.experiment.stage_label.text() == window.translator.text(
-        "neutral_rest_countdown", seconds=1
-    )
-    window.neutral_rest_clock.elapsed_ms = 10_000
-    window.neutral_rest_timer.timeout.emit()
-
-    assert window.flow_state == "summary"
-    assert window.scene_index == 1
     assert window.current_scene is harness.scenes[1]
-    assert window.segment_index == -1
-    assert window.experiment.advance_button.isEnabled()
-    assert not window.neutral_rest_timer.isActive()
-    assert not camera.is_recording
-    assert camera.stopped_paths == [formal_raw, neutral_raw]
-    assert window.neutral_scene is None
-    assert window.neutral_raw_path is None
-    assert window.neutral_clips == 1
-    assert window.captured_segments == 1
-    assert window.settings.target_segments == 2
-    assert (window.plan.requested_segments, window.plan.actual_segments) == (2, 2)
-
-    rows = window.manifest.rows()
-    assert len(rows) == 2
-    formal_row, neutral_row = rows
-    assert neutral_row["scene_id"] == "neutral_after_formal-1"
-    assert neutral_row["segment_id"] == "N001"
-    assert neutral_row["stimulus_format"] == "neutral"
-    assert neutral_row["purpose"] == "neutral"
-    assert neutral_row["image_path"] == ""
-    assert neutral_row["start_ms"] == 3000
-    assert neutral_row["end_ms"] == 10_000
-    assert neutral_row["duration_ms"] == 7000
-    assert paths.root / neutral_row["raw_video_path"] == neutral_raw
-    assert neutral_row["raw_video_path"] != formal_row["raw_video_path"]
-    assert neutral_row["clip_video_path"] != formal_row["clip_video_path"]
-    assert window.split_total == 2
-    if split_mode == "immediate":
-        tasks = window.split_manager.queued
-        assert window.deferred_tasks == []
-    else:
-        tasks = window.deferred_tasks
-        assert window.split_manager.queued == []
-    assert len(tasks) == 2
-    neutral_task = tasks[1]
-    assert neutral_task.clip_key == "test-set|neutral_after_formal-1|N001"
-    assert neutral_task.raw_path == neutral_raw
-    assert neutral_task.output_path == paths.root / neutral_row["clip_video_path"]
-    assert (neutral_task.start_ms, neutral_task.end_ms, neutral_task.duration_ms) == (
-        3000,
-        10_000,
-        7000,
-    )
-
+    assert window.captured_segments == 2
+    assert window.neutral_clips == 0
+    assert len(camera.started_paths) == len(camera.stopped_paths) == 2
+    assert camera.started_paths[0] != camera.started_paths[1]
+    assert all("neutral" not in path.name for path in camera.started_paths)
+    tasks = window.split_manager.queued if split_mode == "immediate" else window.deferred_tasks
+    assert [(task.start_ms, task.end_ms) for task in tasks] == [(0, 4200), (0, 6700)]
+    assert [task.raw_path for task in tasks] == camera.started_paths
     events = _events(paths.logs / "events.jsonl")
-    rest_completed = next(
-        event for event in events if event["event"] == "neutral_rest_completed"
-    )
-    assert rest_completed["label"] == "neutral"
-    assert rest_completed["duration_ms"] == 7000
-    assert events[-1]["event"] == "scene_summary_shown"
-    assert events[-1]["scene_id"] == "formal-2"
+    assert not any(event["event"].startswith("neutral_rest") for event in events)
+    assert len([event for event in events if event["event"] == "recording_started"]) == 2
     session = json.loads(paths.session_json.read_text(encoding="utf-8"))
     assert session["neutral_rest"] == {
-        "duration_seconds": 10,
-        "discard_start_ms": 3000,
-        "planned_clips": 1,
+        "enabled": False, "duration_seconds": 0, "discard_start_ms": 0, "planned_clips": 0
     }
-    assert session["sampling"]["requested_segments"] == 2
-    assert session["sampling"]["actual_segments"] == 2
-
-    # The last formal scene ends recording without starting a trailing rest.
-    _complete_current_scene(harness)
+    _ready(window)
+    window._advance()
+    camera.duration_ms = 3100
+    window._advance()
     assert window.finishing
-    assert window.captured_segments == 2
-    assert window.neutral_clips == 1
+    assert window.captured_segments == 3
     assert window.split_total == 3
-    assert len(camera.started_paths) == 3
     assert not camera.is_recording
-    assert not window.neutral_rest_timer.isActive()
-    assert window.deferred_tasks == []
-    assert len(window.split_manager.queued) == 3
+    assert len(camera.started_paths) == 3
     assert not harness.critical_errors
 
 
-def test_practice_to_first_formal_scene_has_no_neutral_rest(neutral_session) -> None:
+def test_practice_uses_space_gating_and_skips_neutral(neutral_session):
     harness = neutral_session
     harness.begin(practice_enabled=True)
     window = harness.window
-    assert window.flow_state == "instructions"
+    window._advance()
+    _ready(window)
     assert harness.camera.started_paths == []
     window._advance()
-    assert window.is_practice
-    _complete_current_scene(harness)
-
+    harness.camera.duration_ms = 5000
+    window._advance()
     assert window.flow_state == "summary"
     assert not window.is_practice
     assert window.current_scene is harness.scenes[0]
-    assert window.scene_index == 0
-    assert window.captured_segments == 0
-    assert window.neutral_clips == 0
     assert window.manifest.rows() == []
-    assert window.split_total == 0
+    assert window.captured_segments == window.neutral_clips == window.split_total == 0
     assert len(harness.camera.started_paths) == 1
     assert harness.camera.started_paths[0].parent == window.session_paths.practice
     assert not harness.camera.is_recording
-    assert not window.neutral_rest_timer.isActive()
-    assert not harness.critical_errors
 
 
-@pytest.mark.parametrize("duration_ms", [0, 2999, 3000])
-def test_short_neutral_recording_errors_without_adding_a_clip(
-    neutral_session, duration_ms: int
-) -> None:
+def test_old_neutral_setting_is_not_restored_or_exposed(neutral_session):
+    harness = neutral_session
+    window = harness.window
+    window.qt_settings.setValue("neutral_rest_seconds", 17)
+    window._restore_setup_settings()
+    assert not hasattr(window.setup, "neutral_rest_spin")
+    window._save_setup_settings(harness.settings)
+    assert window.qt_settings.value("neutral_rest_seconds", type=int) == 0
+    harness.begin()
+    assert window.session_payload["neutral_rest"]["planned_clips"] == 0
+
+
+@pytest.mark.parametrize("language", ["zh_CN", "en", "ja"])
+def test_waiting_and_recording_labels_survive_language_refresh(neutral_session, language):
     harness = neutral_session
     harness.begin()
     window = harness.window
-    _complete_current_scene(harness)
-    paths = window.session_paths
-    manifest = window.manifest
-    splitter = window.split_manager
-    formal_rows = manifest.rows()
-    assert len(formal_rows) == 1
-    assert len(splitter.queued) == 1
-    harness.camera.duration_ms = duration_ms
-    window.neutral_rest_clock.elapsed_ms = 10_000
-    window.neutral_rest_timer.timeout.emit()
-
-    assert len(harness.critical_errors) == 1
-    assert window.translator.text(
-        "neutral_recording_short", duration=duration_ms
-    ) in harness.critical_errors[0]
-    assert manifest.rows() == formal_rows
-    assert len(splitter.queued) == 1
-    assert splitter.shutdown_calls == [False]
-    assert not harness.camera.is_recording
-    assert not window.neutral_rest_timer.isActive()
-    assert window.flow_state == "idle"
-    assert window.stack.currentWidget() is window.setup
-    events = _events(paths.logs / "events.jsonl")
-    assert any(event["event"] == "neutral_rest_failed" for event in events)
-    assert not any(event["event"] == "neutral_rest_completed" for event in events)
-    session = json.loads(paths.session_json.read_text(encoding="utf-8"))
-    assert session["status"] == "aborted"
+    window.translator.set_language(language)
+    _ready(window)
+    window.experiment.retranslate()
+    assert window.experiment.recording_label.text() == window.translator.text("not_recording")
+    assert window.experiment.recovery_hint.text() == window.translator.text("response_ready_hint")
+    window._advance()
+    window.experiment.retranslate()
+    assert window.experiment.recording_label.text() == window.translator.text("recording_response")
+    assert window.experiment.advance_button.text() == window.translator.text("end_response")
+    harness.camera.duration_ms = 5000
+    window._advance()
 
 
-def test_runtime_reset_stops_neutral_rest_timer(neutral_session) -> None:
-    window = neutral_session.window
-    window.flow_state = "neutral_rest"
-    window.neutral_clips = 1
-    window.neutral_rest_timer.start()
-    assert window.neutral_rest_timer.isActive()
-
-    window._reset_runtime()
-
-    assert not window.neutral_rest_timer.isActive()
-    assert window.flow_state == "idle"
-    assert window.neutral_scene is None
-    assert window.neutral_raw_path is None
-    assert window.neutral_clips == 0
-
-
-def test_neutral_rest_setting_bounds_default_and_persistence(neutral_session) -> None:
-    from PySide6.QtCore import QSettings
-
+def test_abort_while_waiting_never_creates_recording(neutral_session):
     harness = neutral_session
+    harness.begin()
     window = harness.window
-    spin = window.setup.neutral_rest_spin
-    assert (spin.minimum(), spin.maximum(), spin.value()) == (4, 300, 10)
-    spin.setValue(3)
-    assert spin.value() == 4
-    spin.setValue(301)
-    assert spin.value() == 300
+    _ready(window)
+    window._abort_session(require_confirmation=False)
+    assert harness.camera.started_paths == []
+    assert not harness.camera.is_recording
+    assert window.flow_state == "idle"
 
-    window._save_setup_settings(replace(harness.settings, neutral_rest_seconds=17))
-    persisted = QSettings(str(harness.settings_file), QSettings.Format.IniFormat)
-    assert persisted.value("neutral_rest_seconds", type=int) == 17
-    spin.setValue(25)
-    window.qt_settings = persisted
-    window._restore_setup_settings()
-    assert spin.value() == 17
+
+def test_immediate_stop_waits_for_a_positive_clip(neutral_session, monkeypatch):
+    from capture_app import ui
+
+    warnings = []
+    monkeypatch.setattr(ui.QMessageBox, "warning", lambda *args: warnings.append(args))
+    harness = neutral_session
+    harness.begin()
+    window = harness.window
+    _ready(window)
+    window._advance()
+    harness.camera.duration_ms = 0
+    window._advance()
+    assert warnings
+    assert harness.camera.is_recording
+    assert window.current_timings == []
+    assert window.manifest.rows() == []
+    harness.camera.duration_ms = 1200
+    window._advance()
+    assert not harness.camera.is_recording
+    assert window.manifest.rows()[0]["duration_ms"] == 1200

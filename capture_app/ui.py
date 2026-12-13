@@ -4,10 +4,11 @@ import json
 import hashlib
 import shutil
 import logging
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
-from PySide6.QtCore import QElapsedTimer, QEvent, QSettings, Qt, QThread, QTimer, Signal
+from PySide6.QtCore import QEvent, QSettings, Qt, QThread, QTimer, Signal
 from PySide6.QtGui import (
     QColor,
     QCloseEvent,
@@ -50,7 +51,6 @@ from .audio import LocalWavPlayer
 from .camera import CameraController
 from .i18n import LANGUAGES, Translator
 from .models import ExperimentSettings, QuestionSet, Scene, TTSSettings
-from .neutral import NEUTRAL_TRIM_MS, make_neutral_scene, neutral_timing
 from .question_sets import QuestionSetError, load_question_set
 from .sampler import build_sampling_plan_with_practice
 from .session import (
@@ -219,9 +219,6 @@ class SetupPage(QWidget):
         self.target_spin.setReadOnly(True)
         self.practice_checkbox = QCheckBox()
         self.practice_checkbox.setChecked(True)
-        self.neutral_rest_spin = QSpinBox()
-        self.neutral_rest_spin.setRange(4, 300)
-        self.neutral_rest_spin.setValue(10)
         self.seed_spin = QSpinBox()
         self.seed_spin.setRange(0, 2_147_483_647)
         self.seed_spin.setValue(20260903)
@@ -239,7 +236,6 @@ class SetupPage(QWidget):
         general_form.addRow(self._label("save_path"), save_row)
         general_form.addRow(self._label("target_segments"), self.target_spin)
         general_form.addRow(self.practice_checkbox)
-        general_form.addRow(self._label("neutral_rest_seconds"), self.neutral_rest_spin)
         general_form.addRow(self._label("random_seed"), self.seed_spin)
         general_form.addRow(self._label("split_mode"), self.split_combo)
         general_form.addRow(self._label("ffmpeg_path"), ffmpeg_row)
@@ -346,7 +342,6 @@ class SetupPage(QWidget):
         self.tts_group.setTitle(t("tts_settings"))
         self.practice_checkbox.setText(t("practice_enabled"))
         self.practice_checkbox.setToolTip(t("practice_hint"))
-        self.neutral_rest_spin.setToolTip(t("neutral_rest_setting_hint"))
         for label in self.findChildren(QLabel):
             key = label.property("translationKey")
             if key:
@@ -639,13 +634,15 @@ class ExperimentPage(QWidget):
         elif self._mode == "segment":
             self.recording_label.setText(self.translator.text("recording"))
         elif self._mode == "dialogue_instruction":
-            self.recording_label.setText(self.translator.text("recording_raw"))
+            self.recording_label.setText(self.translator.text("not_recording"))
             self.recovery_hint.setText(
                 self.translator.text("dialogue_instruction_hint")
             )
             self.advance_button.setText(
                 self.translator.text("play_utterance")
             )
+        elif self._mode == "response_ready":
+            self.show_response_ready()
         elif self._mode == "dialogue_utterance":
             self.recording_label.setText(
                 self.translator.text("recording_response")
@@ -658,11 +655,6 @@ class ExperimentPage(QWidget):
             )
         elif self._mode == "splitting":
             self.recording_label.clear()
-        elif self._mode == "neutral_rest":
-            self.stage_label.setText(
-                self.translator.text("neutral_rest_countdown", seconds=self._rest_remaining)
-            )
-            self.advance_button.setText(self.translator.text("neutral_rest_auto_continue"))
 
     def show_instructions(self) -> None:
         self.centered_scene_text.hide()
@@ -782,6 +774,20 @@ class ExperimentPage(QWidget):
         self.crosshair.raise_()
         self.setFocus(Qt.FocusReason.OtherFocusReason)
 
+    def show_response_ready(self) -> None:
+        self._mode = "response_ready"
+        self.recording_label.setText(self.translator.text("not_recording"))
+        self.recovery_hint.setText(self.translator.text("response_ready_hint"))
+        self.recovery_hint.show()
+        self.advance_button.setText(self.translator.text("start_response"))
+        self.advance_button.setEnabled(True)
+
+    def show_response_recording(self) -> None:
+        self._mode = "dialogue_utterance"
+        self.recording_label.setText(self.translator.text("recording_response"))
+        self.recovery_hint.setText(self.translator.text("dialogue_utterance_hint"))
+        self.advance_button.setText(self.translator.text("end_response"))
+
     def show_dialogue_instruction(
         self, scene: Scene, index: int, practice: bool = False
     ) -> None:
@@ -798,7 +804,7 @@ class ExperimentPage(QWidget):
             )
         )
         self.text.setPlainText(segment.instruction)
-        self.recording_label.setText(self.translator.text("recording_raw"))
+        self.recording_label.setText(self.translator.text("not_recording"))
         self.recovery_hint.setText(
             self.translator.text("dialogue_instruction_hint")
         )
@@ -839,27 +845,6 @@ class ExperimentPage(QWidget):
         self.crosshair.show()
         self.crosshair.raise_()
         self.setFocus(Qt.FocusReason.OtherFocusReason)
-
-    def show_neutral_rest(self, remaining_seconds: int) -> None:
-        self._mode = "neutral_rest"
-        self._practice = False
-        self.centered_scene_text.hide()
-        self._set_image(None)
-        self.text.hide()
-        self.recovery_hint.hide()
-        self.update_neutral_rest_countdown(remaining_seconds)
-        self.advance_button.setText(self.translator.text("neutral_rest_auto_continue"))
-        self.advance_button.setEnabled(False)
-        self.abort_button.setEnabled(True)
-        self.recording_label.setText(self.translator.text("recording_raw"))
-        self.crosshair.show()
-        self.crosshair.raise_()
-
-    def update_neutral_rest_countdown(self, remaining_seconds: int) -> None:
-        self._rest_remaining = remaining_seconds
-        self.stage_label.setText(
-            self.translator.text("neutral_rest_countdown", seconds=remaining_seconds)
-        )
 
     def show_splitting(self, done: int, total: int) -> None:
         self.centered_scene_text.hide()
@@ -999,14 +984,6 @@ class MainWindow(QMainWindow):
         self.retranslate()
 
     def _reset_runtime(self) -> None:
-        if not hasattr(self, "neutral_rest_timer"):
-            self.neutral_rest_timer = QTimer(self)
-            self.neutral_rest_timer.setInterval(100)
-            self.neutral_rest_timer.timeout.connect(self._update_neutral_rest)
-        self.neutral_rest_timer.stop()
-        self.neutral_rest_clock = QElapsedTimer()
-        self.neutral_scene: Scene | None = None
-        self.neutral_raw_path: Path | None = None
         self.neutral_clips = 0
         self.settings: ExperimentSettings | None = None
         self.plan = None
@@ -1075,9 +1052,6 @@ class MainWindow(QMainWindow):
             str(self.qt_settings.value("practice_enabled", "true")).lower()
             == "true"
         )
-        self.setup.neutral_rest_spin.setValue(
-            int(self.qt_settings.value("neutral_rest_seconds", 10))
-        )
         self.setup.seed_spin.setValue(
             int(self.qt_settings.value("random_seed", 20260903))
         )
@@ -1120,7 +1094,7 @@ class MainWindow(QMainWindow):
         self.qt_settings.setValue("save_root", str(settings.save_root))
         self.qt_settings.setValue("target_segments", settings.target_segments)
         self.qt_settings.setValue("practice_enabled", settings.practice_enabled)
-        self.qt_settings.setValue("neutral_rest_seconds", settings.neutral_rest_seconds)
+        self.qt_settings.setValue("neutral_rest_seconds", 0)
         self.qt_settings.setValue("random_seed", settings.random_seed)
         self.qt_settings.setValue("split_mode", settings.split_mode)
         self.qt_settings.setValue("ffmpeg_path", str(settings.ffmpeg_path))
@@ -1255,7 +1229,7 @@ class MainWindow(QMainWindow):
                 speaking_rate=self.setup.rate_spin.value(),
             ),
             practice_enabled=self.setup.practice_checkbox.isChecked(),
-            neutral_rest_seconds=self.setup.neutral_rest_spin.value(),
+            neutral_rest_seconds=0,
         )
 
     def _prepare_experiment(self) -> None:
@@ -1440,11 +1414,13 @@ class MainWindow(QMainWindow):
                 "started_at": utc_now(),
                 "settings": settings_payload,
                 "camera_capture": getattr(self.camera, "capture_info", {}),
+                "recording_layout": "per_segment",
                 "tts_effective": self.tts_effective,
                 "neutral_rest": {
-                    "duration_seconds": self.settings.neutral_rest_seconds,
-                    "discard_start_ms": NEUTRAL_TRIM_MS,
-                    "planned_clips": max(0, len(self.plan.scenes) - 1),
+                    "enabled": False,
+                    "duration_seconds": 0,
+                    "discard_start_ms": 0,
+                    "planned_clips": 0,
                 },
                 "question_sets": sorted(
                     {
@@ -1513,7 +1489,7 @@ class MainWindow(QMainWindow):
                 "session_started",
                 session_id=self.session_paths.session_id,
                 practice_scenes=int(self.practice_scene is not None),
-                planned_neutral_clips=max(0, len(self.plan.scenes) - 1),
+                planned_neutral_clips=0,
                 planned_scenes=len(self.plan.scenes),
                 planned_segments=self.plan.actual_segments,
             )
@@ -1592,6 +1568,8 @@ class MainWindow(QMainWindow):
             self._start_scene_recording()
         elif self.flow_state == "dialogue_instruction":
             self._start_dialogue_utterance()
+        elif self.flow_state == "response_ready":
+            self._start_response_recording()
         elif self.flow_state == "dialogue_utterance":
             self._end_dialogue_utterance()
         elif (
@@ -1603,72 +1581,35 @@ class MainWindow(QMainWindow):
             self._finish_scene()
 
     def _start_scene_recording(self) -> None:
-        assert self.session_paths and self.event_logger
-        scene = self.current_scene
-        if self.is_practice:
-            raw_name = (
-                f"practice_{scene.question_set_id}_{scene.scene_id}.mp4"
-            )
-            requested_path = self.session_paths.practice / raw_name
-        else:
-            raw_name = (
-                f"{self.scene_index + 1:03d}_{scene.question_set_id}_"
-                f"{scene.scene_id}.mp4"
-            )
-            requested_path = self.session_paths.raw / raw_name
-        try:
-            self.current_raw_path = self.camera.start_recording(
-                requested_path
-            )
-        except Exception as exc:
-            self._camera_error(str(exc))
-            return
-        self.current_timings = []
         self.segment_index = 0
-        segment = scene.segments[0]
-        self.event_logger.write(
-            "recording_started",
-            question_set_id=scene.question_set_id,
-            scene_id=scene.scene_id,
-            raw_video=str(self.current_raw_path),
-            practice=self.is_practice,
-        )
+        self._prepare_current_segment()
+
+    def _prepare_current_segment(self) -> None:
+        self.audio_player.stop()
+        self.current_raw_path = None
+        self.current_timings = []
+        self.current_segment_start_ms = None
+        segment = self.current_scene.segments[self.segment_index]
         if segment.is_dialogue:
-            self.current_segment_start_ms = None
             self.flow_state = "dialogue_instruction"
             self._show_dialogue_instruction()
         else:
-            self.current_segment_start_ms = (
-                self.camera.timestamp_ms()
-                if segment.image_caption or segment.scene_dialogue
-                else 0
-            )
-            self.flow_state = "segment"
-            if segment.image_caption or segment.scene_dialogue:
-                self.audio_player.stop()
             self.experiment.show_segment(
-                scene, 0, practice=self.is_practice
+                self.current_scene, self.segment_index, practice=self.is_practice
             )
-            self._play_text(segment.text)
-            self.event_logger.write(
-                "segment_started",
-                scene_id=scene.scene_id,
-                segment_id=segment.segment_id,
-                media_timestamp_ms=self.current_segment_start_ms,
-                practice=self.is_practice,
-            )
+            if segment.scene_dialogue:
+                self.flow_state = "response_ready"
+                self.experiment.show_response_ready()
+            else:
+                self._start_response_recording()
 
     def _show_dialogue_instruction(self) -> None:
         assert self.event_logger
         scene = self.current_scene
         segment = scene.segments[self.segment_index]
-        timestamp = self.camera.timestamp_ms()
         self.event_logger.write(
-            "instruction_started",
-            scene_id=scene.scene_id,
-            segment_id=segment.segment_id,
-            media_timestamp_ms=timestamp,
-            practice=self.is_practice,
+            "instruction_started", scene_id=scene.scene_id,
+            segment_id=segment.segment_id, practice=self.is_practice,
         )
         self.experiment.show_dialogue_instruction(
             scene, self.segment_index, practice=self.is_practice
@@ -1676,50 +1617,59 @@ class MainWindow(QMainWindow):
         self._play_text(segment.instruction)
 
     def _start_dialogue_utterance(self) -> None:
-        assert self.event_logger
+        self.audio_player.stop()
+        self.experiment.show_dialogue_utterance(
+            self.current_scene, self.segment_index, practice=self.is_practice
+        )
+        self.experiment.show_response_ready()
+        self.flow_state = "response_ready"
+
+    def _start_response_recording(self) -> None:
+        assert self.session_paths and self.event_logger
         scene = self.current_scene
         segment = scene.segments[self.segment_index]
-        boundary = self.camera.timestamp_ms()
-        self.current_segment_start_ms = boundary
-        self.flow_state = "dialogue_utterance"
+        prefix = "practice" if self.is_practice else f"{self.scene_index + 1:03d}"
+        folder = self.session_paths.practice if self.is_practice else self.session_paths.raw
+        requested_path = folder / (
+            f"{prefix}_{scene.question_set_id}_{scene.scene_id}_{segment.segment_id}.mp4"
+        )
+        try:
+            self.current_raw_path = self.camera.start_recording(requested_path)
+        except Exception as exc:
+            self._camera_error(str(exc))
+            return
+        # Each response has its own recording clock, starting at the first Space.
+        self.current_segment_start_ms = 0
+        self.flow_state = "dialogue_utterance" if segment.is_dialogue or segment.scene_dialogue else "segment"
+        if self.flow_state == "dialogue_utterance":
+            self.experiment.show_response_recording()
         self.event_logger.write(
-            "segment_started",
-            scene_id=scene.scene_id,
-            segment_id=segment.segment_id,
-            media_timestamp_ms=boundary,
-            practice=self.is_practice,
+            "recording_started", question_set_id=scene.question_set_id,
+            scene_id=scene.scene_id, segment_id=segment.segment_id,
+            raw_video=str(self.current_raw_path), practice=self.is_practice,
         )
         self.event_logger.write(
-            "utterance_started",
-            scene_id=scene.scene_id,
-            segment_id=segment.segment_id,
-            media_timestamp_ms=boundary,
-            practice=self.is_practice,
+            "segment_started", scene_id=scene.scene_id, segment_id=segment.segment_id,
+            media_timestamp_ms=0, practice=self.is_practice,
         )
-        self.experiment.show_dialogue_utterance(
-            scene, self.segment_index, practice=self.is_practice
-        )
-        self._play_text(segment.utterance)
+        if self.flow_state == "dialogue_utterance":
+            self.event_logger.write(
+                "utterance_started", scene_id=scene.scene_id,
+                segment_id=segment.segment_id, media_timestamp_ms=0,
+                practice=self.is_practice,
+            )
+        self._play_text(segment.utterance if segment.is_dialogue else segment.text)
 
     def _end_dialogue_utterance(self) -> None:
-        scene = self.current_scene
         boundary = self.camera.timestamp_ms()
         if not self._store_current_timing(boundary):
             return
         self.event_logger.write(
-            "utterance_ended",
-            scene_id=scene.scene_id,
-            segment_id=scene.segments[self.segment_index].segment_id,
-            media_timestamp_ms=boundary,
-            practice=self.is_practice,
+            "utterance_ended", scene_id=self.current_scene.scene_id,
+            segment_id=self.current_scene.segments[self.segment_index].segment_id,
+            media_timestamp_ms=boundary, practice=self.is_practice,
         )
-        if self.segment_index == len(scene.segments) - 1:
-            self._finalize_scene_recording(boundary)
-            return
-        self.segment_index += 1
-        self.current_segment_start_ms = None
-        self.flow_state = "dialogue_instruction"
-        self._show_dialogue_instruction()
+        self._finalize_scene_recording(boundary)
 
     def _store_current_timing(self, boundary: int) -> bool:
         assert self.event_logger
@@ -1752,25 +1702,7 @@ class MainWindow(QMainWindow):
         return True
 
     def _next_segment(self) -> None:
-        assert self.event_logger
-        scene = self.current_scene
-        boundary = self.camera.timestamp_ms()
-        if not self._store_current_timing(boundary):
-            return
-        self.segment_index += 1
-        self.current_segment_start_ms = boundary
-        following = scene.segments[self.segment_index]
-        self.event_logger.write(
-            "segment_started",
-            scene_id=scene.scene_id,
-            segment_id=following.segment_id,
-            media_timestamp_ms=boundary,
-            practice=self.is_practice,
-        )
-        self.experiment.show_segment(
-            scene, self.segment_index, practice=self.is_practice
-        )
-        self._play_text(following.text)
+        self._finish_scene()
 
     def _finish_scene(self) -> None:
         assert self.event_logger and self.manifest and self.session_paths
@@ -1794,6 +1726,7 @@ class MainWindow(QMainWindow):
         self.event_logger.write(
             "recording_stopped",
             scene_id=scene.scene_id,
+            segment_id=scene.segments[self.segment_index].segment_id,
             media_timestamp_ms=boundary,
             recorder_duration_ms=recorder_duration,
             raw_video=str(actual_raw),
@@ -1801,6 +1734,10 @@ class MainWindow(QMainWindow):
         )
 
         if self.is_practice:
+            if self.segment_index < len(scene.segments) - 1:
+                self.segment_index += 1
+                self._prepare_current_segment()
+                return
             self.event_logger.write(
                 "practice_scene_completed",
                 scene_id=scene.scene_id,
@@ -1821,7 +1758,7 @@ class MainWindow(QMainWindow):
         rows = build_manifest_rows(
             participant_id=self.settings.participant_id,
             session_paths=self.session_paths,
-            scene=scene,
+            scene=replace(scene, segments=(scene.segments[self.segment_index],)),
             scene_order=self.scene_index + 1,
             raw_video_path=actual_raw,
             timings=self.current_timings,
@@ -1854,7 +1791,11 @@ class MainWindow(QMainWindow):
         else:
             self.deferred_tasks.extend(tasks)
 
-        self.captured_segments += len(scene.segments)
+        self.captured_segments += 1
+        if self.segment_index < len(scene.segments) - 1:
+            self.segment_index += 1
+            self._prepare_current_segment()
+            return
         self.event_logger.write(
             "scene_completed",
             scene_id=scene.scene_id,
@@ -1869,107 +1810,12 @@ class MainWindow(QMainWindow):
         ):
             self._finish_experiment()
         else:
-            self._start_neutral_rest(scene)
-
-    def _start_neutral_rest(self, after_scene: Scene) -> None:
-        assert self.settings and self.session_paths and self.event_logger
-        self.audio_player.stop()
-        self.neutral_scene = make_neutral_scene(after_scene, self.scene_index + 1)
-        requested_path = self.session_paths.raw / (
-            f"neutral_after_{self.scene_index + 1:03d}_"
-            f"{after_scene.question_set_id}_{after_scene.scene_id}.mp4"
-        )
-        try:
-            self.neutral_raw_path = self.camera.start_recording(requested_path)
-        except Exception as exc:
-            self._camera_error(str(exc))
-            return
-        self.flow_state = "neutral_rest"
-        self.experiment.show_neutral_rest(self.settings.neutral_rest_seconds)
-        self.neutral_rest_clock.start()
-        self.event_logger.write(
-            "neutral_rest_started",
-            scene_id=self.neutral_scene.scene_id,
-            after_scene_id=after_scene.scene_id,
-            before_scene_id=self.plan.scenes[self.scene_index + 1].scene_id,
-            raw_video=str(self.neutral_raw_path),
-            duration_seconds=self.settings.neutral_rest_seconds,
-            discard_start_ms=NEUTRAL_TRIM_MS,
-        )
-        self.neutral_rest_timer.start()
-
-    def _update_neutral_rest(self) -> None:
-        if self.flow_state != "neutral_rest" or self.finishing:
-            self.neutral_rest_timer.stop()
-            return
-        assert self.settings
-        remaining_ms = (
-            self.settings.neutral_rest_seconds * 1000
-            - self.neutral_rest_clock.elapsed()
-        )
-        if remaining_ms <= 0:
-            self._finish_neutral_rest()
-        else:
-            self.experiment.update_neutral_rest_countdown((remaining_ms + 999) // 1000)
-
-    def _finish_neutral_rest(self) -> None:
-        assert self.settings and self.session_paths and self.event_logger
-        assert self.manifest and self.split_manager and self.neutral_scene
-        self.neutral_rest_timer.stop()
-        try:
-            actual_raw, duration_ms = self.camera.stop_recording()
-            if duration_ms <= NEUTRAL_TRIM_MS:
-                raise ValueError(
-                    self.translator.text("neutral_recording_short", duration=duration_ms)
-                )
-            timing = neutral_timing(duration_ms)
-            if not actual_raw.is_file() or actual_raw.stat().st_size == 0:
-                raise ValueError(self.translator.text("neutral_recording_empty"))
-        except Exception as exc:
-            self.event_logger.write("neutral_rest_failed", error=str(exc))
-            self._camera_error(str(exc))
-            return
-        rows = build_manifest_rows(
-            participant_id=self.settings.participant_id,
-            session_paths=self.session_paths,
-            scene=self.neutral_scene,
-            scene_order=self.scene_index + 1,
-            raw_video_path=actual_raw,
-            timings=[timing],
-        )
-        self.manifest.add_rows(rows)
-        row = rows[0]
-        task = SplitTask(
-            clip_key=f"{row['question_set_id']}|{row['scene_id']}|{row['segment_id']}",
-            raw_path=actual_raw,
-            output_path=self.session_paths.root / str(row["clip_video_path"]),
-            start_ms=timing.start_ms,
-            end_ms=timing.end_ms,
-        )
-        self.split_total += 1
-        if self.settings.split_mode == "immediate":
-            self.split_manager.enqueue(task)
-        else:
-            self.deferred_tasks.append(task)
-        self.neutral_clips += 1
-        self.event_logger.write(
-            "neutral_rest_completed",
-            scene_id=self.neutral_scene.scene_id,
-            raw_video=str(actual_raw),
-            start_ms=timing.start_ms,
-            end_ms=timing.end_ms,
-            duration_ms=timing.duration_ms,
-            label="neutral",
-        )
-        self.neutral_scene = None
-        self.neutral_raw_path = None
-        self.scene_index += 1
-        self._show_scene_summary()
+            self.scene_index += 1
+            self._show_scene_summary()
 
     def _finish_experiment(self) -> None:
         assert self.settings and self.event_logger and self.split_manager
         self.finishing = True
-        self.neutral_rest_timer.stop()
         self.audio_player.stop()
         self.event_logger.write(
             "recording_phase_completed",

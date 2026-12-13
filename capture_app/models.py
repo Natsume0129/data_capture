@@ -102,4 +102,4 @@ class ExperimentSettings:
     requested_height: int
     tts: TTSSettings
     practice_enabled: bool = True
-    neutral_rest_seconds: int = 10
+    neutral_rest_seconds: int = 0

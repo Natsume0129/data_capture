@@ -1,0 +1,249 @@
+{
+  "format": "scene_dialogue_v1",
+  "name": "Wry Smiles and Social Expressions: Round 2/5 (11 Scenes)",
+  "language": "en-US",
+  "translation_source": "combined_all_smile_scenarios_55_zh.json",
+  "translation_note": "Scene IDs, image paths, dialogue counts and order match the Chinese and Japanese versions. Original Japanese teacher lines remain in source_line_original_ja. Notes on Japanese wordplay and specific terms are retained with the relevant scenes; no replacement jokes have been invented.",
+  "sources": [
+    {
+      "file": "combined_bitter_smile_teacher_scenarios_ja.json",
+      "name": "Everyday Wry Smiles and Teacher Examples (35 Scenes)",
+      "scene_count": 35
+    },
+    {
+      "file": "everyday_social_smiles_20_ja.json",
+      "name": "Everyday Wry Smiles and Social Smiles (20 Scenes)",
+      "scene_count": 20
+    }
+  ],
+  "scenes": [
+    {
+      "id": "teacher_slide_006",
+      "title": "Mistaking a stranger for someone you know at the supermarket",
+      "overview": "While shopping at a supermarket, you see a woman from behind who looks like someone you know and call out, \"Long time no see!\" When she turns around, you realize you have never met her.",
+      "purpose": "Embarrassment, social response｜The moment you realize you have mistaken someone for someone else",
+      "image": "illustrations/teacher_examples/originals/image6.jpg",
+      "dialogues": [
+        "Who are you?!"
+      ],
+      "source_slide": 6,
+      "source_line": "Who are you?!",
+      "teacher_dialogue_index": 1,
+      "dialogue_origins": [
+        "teacher"
+      ],
+      "source_visual_group": "teacher_06_mistaken_shopper",
+      "source_line_original_ja": "誰よアンタ！"
+    },
+    {
+      "id": "teacher_slide_007",
+      "title": "Being handed the bill at a conveyor-belt sushi restaurant",
+      "overview": "You and your friends are at a conveyor-belt sushi restaurant. The empty plates are stacked several layers high. As you get ready to leave, a friend hands you the bill.",
+      "purpose": "Wry smile｜Being expected to pay a bill when nobody agreed beforehand who would cover it",
+      "image": "illustrations/teacher_examples/originals/image7.jpg",
+      "dialogues": [
+        "We all ate quite a lot, didn't we?",
+        "That was delicious! Thanks for treating us!"
+      ],
+      "source_slide": 7,
+      "source_line": "That was delicious! Thanks for treating us!",
+      "teacher_dialogue_index": 2,
+      "dialogue_origins": [
+        "added",
+        "teacher"
+      ],
+      "source_visual_group": "teacher_07_sushi_bill",
+      "source_line_original_ja": "美味しかった～！ご馳走様！"
+    },
+    {
+      "id": "teacher_slide_008",
+      "title": "A friend quietly points something out in the classroom",
+      "overview": "After class, you are chatting with a friend in the classroom. Your friend lowers their voice slightly and points toward the lower part of your clothing.",
+      "purpose": "Embarrassment｜Someone points out an oversight in your clothing",
+      "image": "illustrations/teacher_examples/originals/image8.png",
+      "dialogues": [
+        "Hey, come here a second. I'll say this quietly.",
+        "Your fly is open!"
+      ],
+      "source_slide": 8,
+      "source_line": "Your fly is open!",
+      "teacher_dialogue_index": 2,
+      "dialogue_origins": [
+        "added",
+        "teacher"
+      ],
+      "source_visual_group": "teacher_08_zipper_notice",
+      "source_line_original_ja": "君のチャック，開いてるで！"
+    },
+    {
+      "id": "teacher_slide_009",
+      "title": "An exaggerated thank-you after giving up your seat",
+      "overview": "On a crowded train, you give your seat to an older person. After sitting down, they put their palms together and look up at you.",
+      "purpose": "Warmth, embarrassment｜Receiving sincere thanks and an exaggerated form of address",
+      "image": "illustrations/teacher_examples/originals/image9.jpg",
+      "dialogues": [
+        "Being able to sit down is such a help.",
+        "Thank you for giving me your seat... Are you a god?"
+      ],
+      "source_slide": 9,
+      "source_line": "Thank you for giving me your seat... Are you a god?",
+      "teacher_dialogue_index": 2,
+      "dialogue_origins": [
+        "added",
+        "teacher"
+      ],
+      "source_visual_group": "teacher_09_train_seat",
+      "source_line_original_ja": "席を譲ってくれてありがとう…貴方，神様?"
+    },
+    {
+      "id": "teacher_slide_010",
+      "title": "A friend offers you a fish they caught",
+      "overview": "You and a friend are fishing on a harbor breakwater. Your friend holds up a fish with a round head and spots on its body, ready to give it to you.",
+      "purpose": "Warmth, wry smile｜Hesitating over whether to accept a well-meant gift",
+      "image": "illustrations/teacher_examples/originals/image1.jpg",
+      "dialogues": [
+        "We've caught quite a few fish today.",
+        "I caught two. You can have one!"
+      ],
+      "source_slide": 10,
+      "source_line": "I caught two. You can have one!",
+      "teacher_dialogue_index": 2,
+      "dialogue_origins": [
+        "added",
+        "teacher"
+      ],
+      "source_visual_group": "teacher_01_fishing",
+      "source_line_original_ja": "２匹釣れたから，１匹やるよ！"
+    },
+    {
+      "id": "teacher_slide_011",
+      "title": "A friend says the burnt pie is popular in Kyoto",
+      "overview": "You are eating at a close friend's home. Your friend serves a pie with a whole fish inside. Parts of the surface are burnt black.",
+      "purpose": "Wry smile｜The food's appearance does not match its claimed reputation",
+      "image": "illustrations/teacher_examples/originals/image2.jpg",
+      "dialogues": [
+        "Have you ever had a pie like this?",
+        "I hear this is really popular in Kyoto!"
+      ],
+      "source_slide": 11,
+      "source_line": "I hear this is really popular in Kyoto!",
+      "teacher_dialogue_index": 2,
+      "dialogue_origins": [
+        "added",
+        "teacher"
+      ],
+      "source_visual_group": "teacher_02_fish_pie",
+      "source_line_original_ja": "これ，京都で大人気なんだって！"
+    },
+    {
+      "id": "teacher_slide_012",
+      "title": "A neighbor asks about an unfamiliar word",
+      "overview": "You are chatting with a man who lives nearby at the entrance to your apartment building. His T-shirt says \"Aum Shinrikyo.\" He changes the subject and asks you a question.",
+      "purpose": "Confusion, social response｜Associations prompted by a word and the writing on his clothing",
+      "image": "illustrations/teacher_examples/originals/image3.jpg",
+      "dialogues": [
+        "By the way, there's something I wanted to ask you.",
+        "Do you know about \"poa\"?"
+      ],
+      "source_slide": 12,
+      "source_line": "Do you know about \"poa\"?",
+      "teacher_dialogue_index": 2,
+      "dialogue_origins": [
+        "added",
+        "teacher"
+      ],
+      "source_visual_group": "teacher_03_neighbor",
+      "translation_note": "The Japanese term \"ポア\" is transliterated as \"poa\" without adding a conceptual explanation.",
+      "source_line_original_ja": "ポアって知ってる？"
+    },
+    {
+      "id": "teacher_slide_013",
+      "title": "A friend says they have a pufferfish preparation license",
+      "overview": "A friend shows you a fish they caught on the breakwater and says they will cook it. Since it looks like a pufferfish, you ask whether they know how to prepare it.",
+      "purpose": "Wry smile｜A reassuring explanation followed by an unexpected addition",
+      "image": "illustrations/teacher_examples/originals/image1.jpg",
+      "dialogues": [
+        "Don't worry so much.",
+        "I have a license, you know.",
+        "I've got a license, so it's fine! I got it in elementary school."
+      ],
+      "source_slide": 13,
+      "source_line": "I've got a license, so it's fine! I got it in elementary school.",
+      "teacher_dialogue_index": 3,
+      "dialogue_origins": [
+        "added",
+        "added",
+        "teacher"
+      ],
+      "source_visual_group": "teacher_01_fishing",
+      "source_line_original_ja": "免許とったから大丈夫やって！ 小学生の時に"
+    },
+    {
+      "id": "teacher_slide_014",
+      "title": "A huge pot of food for your birthday",
+      "overview": "On your birthday, a close friend cooks for you at home. There is a small birthday cake on the table, and your friend brings over a huge pot of food with large chunks of vegetables.",
+      "purpose": "Warmth, wry smile｜A thoughtful birthday gesture and an enormous portion",
+      "image": "illustrations/teacher_examples/originals/image10.jpg",
+      "dialogues": [
+        "I made plenty today, so help yourself.",
+        "Happy birthday! Eat as much as you like!"
+      ],
+      "source_slide": 14,
+      "source_line": "Happy birthday! Eat as much as you like!",
+      "teacher_dialogue_index": 2,
+      "dialogue_origins": [
+        "added",
+        "teacher"
+      ],
+      "source_visual_group": "teacher_10_large_home_meal",
+      "source_line_original_ja": "誕生日おめでとう！いっぱい食べてね！"
+    },
+    {
+      "id": "teacher_slide_015",
+      "title": "Being asked who will pay at the izakaya",
+      "overview": "You and your friends have finished eating at an izakaya. The table is covered with empty plates and glasses. When it is time to leave, a friend looks at you as if waiting for an answer.",
+      "purpose": "Wry smile｜When asking about the bill, the other person already assumes you will pay",
+      "image": "illustrations/teacher_examples/originals/image11.jpg",
+      "dialogues": [
+        "We really ate a lot today.",
+        "You're... paying for this, right...?"
+      ],
+      "source_slide": 15,
+      "source_line": "You're... paying for this, right...?",
+      "teacher_dialogue_index": 2,
+      "dialogue_origins": [
+        "added",
+        "teacher"
+      ],
+      "source_visual_group": "teacher_11_izakaya_payment",
+      "source_line_original_ja": "ここは…払ってくれるんだよね…？"
+    },
+    {
+      "id": "teacher_slide_016",
+      "title": "There is more burnt fish pie available",
+      "overview": "At a close friend's home, your friend serves a large pie with a fish's head and tail sticking out. Parts of the surface are burnt black. Your friend is about to serve you a portion.",
+      "purpose": "Wry smile｜A well-meant invitation to eat and the burden of having another helping",
+      "image": "illustrations/teacher_examples/originals/image2.jpg",
+      "dialogues": [
+        "Will this much be enough to start with?",
+        "There's more, so you can have seconds!"
+      ],
+      "source_slide": 16,
+      "source_line": "There's more, so you can have seconds!",
+      "teacher_dialogue_index": 2,
+      "dialogue_origins": [
+        "added",
+        "teacher"
+      ],
+      "source_visual_group": "teacher_02_fish_pie",
+      "source_line_original_ja": "おかわり，あるからね！"
+    }
+  ],
+  "source_file": "combined_all_smile_scenarios_55_en.json",
+  "round_index": 2,
+  "round_count": 5,
+  "source_scene_range": [
+    12,
+    22
+  ]
+}

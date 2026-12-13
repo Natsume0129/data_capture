@@ -2,6 +2,8 @@
 
 English | [中文](README.zh-CN.md) | [日本語](README.ja.md)
 
+The experiment has two parts. For scenario dialogue capture, run `./run.ps1` here. For single-expression capture, see the [v2 setup and launch instructions](datacapture_v2/README.en.md).
+
 ## Use the project
 
 ### Browser video annotation
@@ -15,7 +17,7 @@ First playback builds a temporary local browser-compatible preview; exports use 
 The full 55-scene question sets remain available as `question_set/combined_all_smile_scenarios_55_ja.json`, shown as **苦笑い・表情会話シナリオ統合版（55場面）**, and `question_set/combined_all_smile_scenarios_55_zh.json`, shown as **苦笑与社交表情情景题库·中文整合版（55个场景）**.
 The default question-set list includes both the full sets and the round sets. The Japanese round files are `question_set/smile_scenarios_round_01_ja.json` through `question_set/smile_scenarios_round_05_ja.json`; the Chinese round files are `question_set/smile_scenarios_round_01_zh.json` through `question_set/smile_scenarios_round_05_zh.json`. For each language, rounds 1–5 contain 11 scenes each, with no overlap between rounds, and together cover all 55 scenes.
 Select only one language for each experiment: use Japanese TTS (`ja-JP`) for the Japanese set or Chinese TTS (`cmn-CN`) for the Chinese set. Both language versions share the same images.
-Show and play the scene description first; press Space to start recording and display the image with the first spoken line, then use Space to advance through the lines in order or finish.
+Show and play the scene description first, then press Space to view the first line without recording. Press Space when ready to start recording and play the line; press Space again to stop and continue.
 
 ### Requirements
 
@@ -57,20 +59,20 @@ Run the application from source for now. The packaged executable is not yet the 
 ### Run an experiment
 
 1. Enter an anonymous participant ID.
-2. Select the save folder, random seed, and video-splitting mode. Set **Rest between scenes (seconds)** as needed: the default is 10 seconds, with a range of 4–300 seconds.
+2. Select the save folder, random seed, and video-splitting mode.
 3. Select a Japanese or Chinese question set from `question_set`; all sets are unchecked by default. For round-based collection, check only the one set for the chosen language and round 1–5; do not also select a full set or another round. The target clip count updates automatically when the selection or practice setting changes. With practice disabled, it is the sum of `segment_count` across the selected sets; with practice enabled, it is that sum minus 1, with a minimum of 0. With no set selected, it is 0. Neutral clips do not count toward this target.
 4. Select a camera, start the preview, and confirm framing and resolution.
 5. Optionally enable Google Cloud TTS as described below.
 6. Review the **Run a practice scene first** setting, then start the experiment. This option is checked by default, and the application remembers the setting. When enabled, the entire first sampled scene is practice and is excluded from the formal `manifest.csv`. When unchecked, the experiment goes directly to the formal scene overview, and every scene in the selected set is available for formal collection.
 7. Read the scene overview. The camera is open, but recording has not started.
-8. Press Space to start the scene. The application records one continuous raw video for the complete scene and keeps the same image throughout that scene.
-9. Follow the spoken lines in order. Each line is displayed and played with the scene image; respond naturally, return to a neutral expression, and press Space to advance or finish.
+8. Press Space to view the first line and scene image. Recording has not started; the scene image stays the same throughout the scene.
+9. Press Space when ready to start recording and play the line. Press Space again to stop and continue. Each line has its own raw video; clips use only the interval between those two presses, excluding reading and waiting.
 10. After the last item, the scene recording stops. FFmpeg extracts formal clips from the recorded timestamps.
-11. If another formal scene remains, a neutral rest period is recorded automatically. Face the camera, look at the cross, and relax your facial muscles. No image, spoken line, or audio is presented, and Space cannot skip the rest. When it ends, the application automatically opens the next formal scene overview. Rest occurs only between formal scenes—not before the first, after the last, or between practice and formal collection. Collecting all 11 formal scenes in a round therefore produces 10 neutral recordings.
+11. Continue directly to the next scene overview. The 10-second neutral collection between scenes is removed; no rest recordings or neutral clips are created.
 
 The selected save folder contains raw scene and rest videos, split clips, `manifest.csv`, `stimuli.json`, `session.json`, and timestamp logs, plus a practice video when practice is enabled. The videos contain no microphone audio. Files are created with the current user's permissions and can be deleted without administrator access.
 
-New recordings use PyAV to write variable-frame-rate MP4 with each real frame's monotonic timestamp and a final packet duration extending to the actual recording stop. This corrects nominal-FPS time compression: for example, 50 frames captured over 10 seconds could previously become about 1.667 seconds at 30 FPS. No duplicate or black frames are inserted. OpenCV still enumerates and captures cameras; source FPS may remain low, and this does not fix a black camera feed. Recording fails if it is truly empty or no real frame arrives for more than 2 seconds. The 3-second neutral trim is unchanged. Only new recordings are corrected; old videos' original timing cannot be reliably recovered without their missing per-frame timestamp history.
+New recordings use PyAV to write variable-frame-rate MP4 with each real frame's monotonic timestamp and a final packet duration extending to the actual recording stop. This corrects nominal-FPS time compression: for example, 50 frames captured over 10 seconds could previously become about 1.667 seconds at 30 FPS. No duplicate or black frames are inserted. OpenCV still enumerates and captures cameras; source FPS may remain low, and this does not fix a black camera feed. Recording fails if it is truly empty or no real frame arrives for more than 2 seconds. Only new recordings are corrected; old videos' original timing cannot be reliably recovered without their missing per-frame timestamp history.
 
 For cameras whose name contains `C920` (case-insensitive), capture first requests MJPEG (`MJPG`) input at 1920×1080 and 30 FPS. Other cameras keep their existing capture configuration. If the driver rejects the request or the first MJPG frame cannot be read, capture falls back to the default format and logs the reason. These are requested settings, not a guarantee of 30 FPS. MJPEG input does not change the MP4/H.264 VFR output or require additional dependencies.
 
@@ -80,7 +82,7 @@ Preview and experiment startup write capture diagnostics to `logs/camera_capture
 
 With other camera users closed, run `.venv313\Scripts\python.exe tools\verify_project_camera_fps.py` to measure 15 seconds of offscreen preview and 60 seconds of actual disk recording. The video and JSON report are retained in `tmp/`; verification checks 1080p dimensions, average FPS, per-second frame counts, and video timestamps.
 
-Neutral clips exclude the first 3,000 ms of each rest recording; a normal 10-second recording yields about 7 seconds of neutral video. The full rest recording remains in `raw`. Neutral videos are saved alongside the other split videos in `clips`, and their `manifest.csv` rows use `stimulus_format='neutral'` and `purpose='neutral'`. The events log records the rest start, end, and trim. Neutral videos follow the existing silent or end-of-experiment splitting setting. If the actual rest recording is 3 seconds or shorter, there is no usable neutral video after trimming: the application reports an error and stops instead of creating an empty neutral clip.
+New sessions do not collect neutral rests or expose a rest-duration setting. Historical neutral recordings and manifests are preserved.
 
 To collect all 55 scenes formally across five rounds, leave **Run a practice scene first** unchecked in every round. Enabling practice uses one of that round's 11 scenes for practice, leaving at most 10 scenes for formal collection. The target counts clips / spoken lines, not scenes, and is calculated automatically without manual input. Subtracting 1 when practice is enabled is only the displayed target calculation: practice still excludes an entire scene of 1–4 spoken lines, so the actual formal clip count may be lower than the displayed target. With practice disabled, the automatic target covers all 11 scenes in the selected round.
 

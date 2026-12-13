@@ -1,0 +1,188 @@
+{
+  "format": "scene_dialogue_v1",
+  "name": "Wry Smiles and Social Expressions: Round 4/5 (11 Scenes)",
+  "language": "en-US",
+  "translation_source": "combined_all_smile_scenarios_55_zh.json",
+  "translation_note": "Scene IDs, image paths, dialogue counts and order match the Chinese and Japanese versions. Original Japanese teacher lines remain in source_line_original_ja. Notes on Japanese wordplay and specific terms are retained with the relevant scenes; no replacement jokes have been invented.",
+  "sources": [
+    {
+      "file": "combined_bitter_smile_teacher_scenarios_ja.json",
+      "name": "Everyday Wry Smiles and Teacher Examples (35 Scenes)",
+      "scene_count": 35
+    },
+    {
+      "file": "everyday_social_smiles_20_ja.json",
+      "name": "Everyday Wry Smiles and Social Smiles (20 Scenes)",
+      "scene_count": 20
+    }
+  ],
+  "scenes": [
+    {
+      "id": "teacher_slide_028",
+      "title": "A neighbor asks which celebrity you resemble",
+      "overview": "You are chatting with a man who lives nearby at the entrance to your apartment building. He has long hair and a beard, and his T-shirt says \"Aum Shinrikyo.\" The conversation turns to the impressions people's looks make.",
+      "purpose": "Social response, confusion｜Being asked in casual conversation who you look like",
+      "image": "illustrations/teacher_examples/originals/image3.jpg",
+      "dialogues": [
+        "Do people you've just met ever say you look like someone?",
+        "Has anyone said you look like a celebrity?"
+      ],
+      "source_slide": 28,
+      "source_line": "Has anyone said you look like a celebrity?",
+      "teacher_dialogue_index": 2,
+      "dialogue_origins": [
+        "added",
+        "teacher"
+      ],
+      "source_visual_group": "teacher_03_neighbor",
+      "source_line_original_ja": "あなた，どんな有名人に似てるって言われます？"
+    },
+    {
+      "id": "teacher_slide_029",
+      "title": "A neighbor talks about his yoga hobby",
+      "overview": "You are chatting with a man who lives nearby at the entrance to your apartment building. His T-shirt says \"Aum Shinrikyo.\" You ask what he does on his days off.",
+      "purpose": "Social response, confusion｜An ordinary hobby and associations prompted by his appearance",
+      "image": "illustrations/teacher_examples/originals/image3.jpg",
+      "dialogues": [
+        "I get quite a bit of exercise on my days off, too.",
+        "My hobby is yoga!"
+      ],
+      "source_slide": 29,
+      "source_line": "My hobby is yoga!",
+      "teacher_dialogue_index": 2,
+      "dialogue_origins": [
+        "added",
+        "teacher"
+      ],
+      "source_visual_group": "teacher_03_neighbor",
+      "source_line_original_ja": "ヨガが趣味なんですよ～"
+    },
+    {
+      "id": "social_001_group_photo",
+      "title": "A group photo already shared in the chat",
+      "overview": "After a gathering, a friend comes over with their phone to show you the group photo everyone just took.",
+      "purpose": "Wry smile, polite smile｜A photo with your eyes closed has already been shared, and your friend suggests keeping it",
+      "dialogues": [
+        "This one came out well. Everyone's looking at the camera.",
+        "Except you happened to have your eyes closed.",
+        "I've already sent it to the group... But everyone else looks good, so we can leave it, right?"
+      ],
+      "image": "illustrations/everyday_social_smiles_20/scene_001.png",
+      "source_image": "1.png"
+    },
+    {
+      "id": "social_002_folded_book",
+      "title": "A new book with plenty of folded corners",
+      "overview": "You lent a friend a book you had just bought. A week later, your friend returns it, flipping through the pages and telling you what they thought.",
+      "purpose": "Wry smile｜With good intentions, your friend has folded down the corners of many pages in your new book",
+      "dialogues": [
+        "This is a really good book. I've finished it already.",
+        "I folded down the corners wherever I found something interesting.",
+        "There are quite a few, but it'll make those parts easier for you to find."
+      ],
+      "image": "illustrations/everyday_social_smiles_20/scene_002.jpg",
+      "source_image": "2.jpg"
+    },
+    {
+      "id": "social_003_expired_coupon",
+      "title": "A coupon saved especially for you",
+      "overview": "During your lunch break, you are about to go to a nearby drugstore with a coworker. Your coworker takes a coupon out of their wallet and hands it to you.",
+      "purpose": "Wry smile｜A coupon kindly saved for you has already expired",
+      "dialogues": [
+        "I've got a ten-percent-off coupon. We can use it when we get there.",
+        "...Wait, I think it expired yesterday.",
+        "I hadn't used it because I was saving it for you."
+      ],
+      "image": "illustrations/everyday_social_smiles_20/scene_003.png",
+      "source_image": "3.png"
+    },
+    {
+      "id": "social_004_unconfirmed_reservation",
+      "title": "An unconfirmed reservation",
+      "overview": "On the weekend, you and a friend arrive at a restaurant that usually has a line. Your friend said they had made a reservation and is now looking for the details on their phone.",
+      "purpose": "Wry smile｜You thought you had a reservation, but only discover on arrival that it was never confirmed",
+      "dialogues": [
+        "Here we are. I booked last week, so we won't have to wait today.",
+        "Hang on, let me find the reservation email.",
+        "Huh, why is it still on the \"Confirm reservation\" page... Did I forget the last click?",
+        "Well, we're here now. Let's ask. Maybe they still have a table."
+      ],
+      "image": "illustrations/everyday_social_smiles_20/scene_004.jpg",
+      "source_image": "4.jpg"
+    },
+    {
+      "id": "social_005_late_friend_coffee",
+      "title": "A friend buys coffee before showing up late",
+      "overview": "You arranged to meet a friend at the station exit. After you have waited forty minutes, your friend finally appears with a takeaway coffee in hand.",
+      "purpose": "Wry smile, polite smile｜The person who kept you waiting bought their own drink first, then advises you how to wait",
+      "dialogues": [
+        "Sorry, I got held up on the way.",
+        "There was hardly any line at that coffee shop, so I got myself one.",
+        "Didn't you get a coffee? I thought you liked that place.",
+        "Next time, you can sit in the cafe first. You don't have to stand here waiting."
+      ],
+      "image": "illustrations/everyday_social_smiles_20/scene_005.png",
+      "source_image": "5.png"
+    },
+    {
+      "id": "social_006_moving_help",
+      "title": "A move that was supposed to involve just two boxes",
+      "overview": "A friend is moving and asks for a little help. You arrive at their home at the agreed time, and your friend is sorting out the things to move.",
+      "purpose": "Wry smile｜Expecting a small favor, you arrive to find you are also being asked to carry furniture and climb stairs",
+      "dialogues": [
+        "Thanks for coming. It's mainly these two boxes.",
+        "There's this table too. I don't think I can carry it on my own.",
+        "The new place is on the fifth floor, with no elevator.",
+        "You've always been pretty fit. That should be fine, right?"
+      ],
+      "image": "illustrations/everyday_social_smiles_20/scene_006.png",
+      "source_image": "6.png"
+    },
+    {
+      "id": "social_007_cleanup_alone",
+      "title": "A friend who was supposed to help clean up",
+      "overview": "You and your friends have eaten in a borrowed activity room. The others leave one by one, and you and the last remaining friend start clearing the food containers and cups from the table.",
+      "purpose": "Wry smile, polite smile｜The person who was going to clean up with you leaves first and hands the remaining work to you",
+      "dialogues": [
+        "Today was fun. Let's head home once we've cleaned up.",
+        "Oh, I'll miss my train if I don't leave now. I've got to go.",
+        "Could you take this rubbish downstairs while you're at it? I'll buy you a drink next time."
+      ],
+      "image": "illustrations/everyday_social_smiles_20/scene_007.jpg",
+      "source_image": "7.jpg"
+    },
+    {
+      "id": "social_008_bent_umbrella",
+      "title": "The returned umbrella",
+      "overview": "A few days ago, it suddenly rained and you lent a friend the umbrella you usually use. Today, when you meet at the building entrance, your friend returns it.",
+      "purpose": "Wry smile｜Your umbrella is returned damaged, but your friend says it still works",
+      "dialogues": [
+        "Thanks for lending me your umbrella the other day. It really helped.",
+        "The wind was so strong, though, that one of the ribs got bent.",
+        "But it still opens, so it should still keep the rain off."
+      ],
+      "image": "illustrations/everyday_social_smiles_20/scene_008.png",
+      "source_image": "8.png"
+    },
+    {
+      "id": "social_009_short_haircut",
+      "title": "A haircut shorter than expected",
+      "overview": "You have just had your hair cut at a salon. The hairdresser holds up a hand mirror to show you the back. Before the haircut, you showed them a photo of the length you wanted to keep.",
+      "purpose": "Wry smile, polite smile｜Your hair is shorter than requested, but the hairdresser explains it will be right once it grows back",
+      "dialogues": [
+        "Here's the back. It looks much neater, doesn't it?",
+        "It is a little shorter than the photo you showed me, though.",
+        "After about a month, it should be about the same length as in the photo."
+      ],
+      "image": "illustrations/everyday_social_smiles_20/scene_009.png",
+      "source_image": "9.png"
+    }
+  ],
+  "source_file": "combined_all_smile_scenarios_55_en.json",
+  "round_index": 4,
+  "round_count": 5,
+  "source_scene_range": [
+    34,
+    44
+  ]
+}

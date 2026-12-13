@@ -1,0 +1,176 @@
+{
+  "format": "scene_dialogue_v1",
+  "name": "Wry Smiles and Social Expressions: Round 5/5 (11 Scenes)",
+  "language": "en-US",
+  "translation_source": "combined_all_smile_scenarios_55_zh.json",
+  "translation_note": "Scene IDs, image paths, dialogue counts and order match the Chinese and Japanese versions. Original Japanese teacher lines remain in source_line_original_ja. Notes on Japanese wordplay and specific terms are retained with the relevant scenes; no replacement jokes have been invented.",
+  "sources": [
+    {
+      "file": "combined_bitter_smile_teacher_scenarios_ja.json",
+      "name": "Everyday Wry Smiles and Teacher Examples (35 Scenes)",
+      "scene_count": 35
+    },
+    {
+      "file": "everyday_social_smiles_20_ja.json",
+      "name": "Everyday Wry Smiles and Social Smiles (20 Scenes)",
+      "scene_count": 20
+    }
+  ],
+  "scenes": [
+    {
+      "id": "social_010_full_price_jacket",
+      "title": "The jacket that is not on sale",
+      "overview": "You are trying on a jacket in a clothing store. There is a sale sign nearby, and the shop assistant has just brought you the right size.",
+      "purpose": "Wry smile, polite smile｜You thought the item was on sale, but learn it is excluded as the assistant suggests checking out",
+      "dialogues": [
+        "That's just the right size. It looks great on you.",
+        "The thirty-percent discount you mentioned only applies to the items on that rack beside us, though.",
+        "This one is full price. Shall I take it to the checkout for you?"
+      ],
+      "image": "illustrations/everyday_social_smiles_20/scene_010.jpg",
+      "source_image": "10.jpg"
+    },
+    {
+      "id": "social_011_drama_spoiler",
+      "title": "An accidentally revealed TV ending",
+      "overview": "You recently started watching a mystery series and have reached episode three. Your friend has already finished it and enthusiastically brings it up when you meet.",
+      "purpose": "Wry smile｜Your friend reveals a key plot point in a show you were looking forward to watching",
+      "dialogues": [
+        "You've finally started watching that show!",
+        "It gets even better later, especially when you find out that the friend is actually the killer.",
+        "...You haven't got to that part yet, have you?"
+      ],
+      "image": "illustrations/everyday_social_smiles_20/scene_011.png",
+      "source_image": "11.png"
+    },
+    {
+      "id": "social_012_cancelled_meeting",
+      "title": "The task that replaces a canceled meeting",
+      "overview": "After a busy morning, you have finally finished preparing the materials for the afternoon's regular meeting. A coworker sees a notification in the group chat and comes over to your desk.",
+      "purpose": "Wry smile｜Just as you feel relieved that a meeting is canceled, you learn it has been replaced by a recorded report due that day",
+      "dialogues": [
+        "Good news, this afternoon's meeting is canceled.",
+        "But everyone has to record a work update and send it in before the end of today.",
+        "The notice says yours needs to be ten minutes long."
+      ],
+      "image": "illustrations/everyday_social_smiles_20/scene_012.png",
+      "source_image": "12.png"
+    },
+    {
+      "id": "social_013_renovation_finished",
+      "title": "The renovation is over, but...",
+      "overview": "Your next-door neighbor has been renovating for a while, and the noise has often woken you on weekend mornings. Today, you meet that neighbor in the apartment hallway, and they greet you.",
+      "purpose": "Wry smile, polite smile｜Just as you feel relieved that the renovation is finished, you learn furniture will be moved in on a weekend morning",
+      "dialogues": [
+        "I'm so sorry about all the noise lately. The renovation is finished now.",
+        "We do have furniture arriving on Sunday morning, though.",
+        "They said around eight, so there might still be a bit of noise while they move it in."
+      ],
+      "image": "illustrations/everyday_social_smiles_20/scene_013.jpg",
+      "source_image": "13.jpg"
+    },
+    {
+      "id": "social_014_early_cleaning",
+      "title": "A cleanup that takes only thirty minutes",
+      "overview": "Another resident of your apartment building invites you to help clean the communal areas. They say there is not much work and show you a notice with the meeting time.",
+      "purpose": "Wry smile, polite smile｜What sounds like a brief favor turns out to require gathering early on a day off",
+      "dialogues": [
+        "If everyone comes, we can finish in thirty minutes.",
+        "We start at seven on Sunday. Please join us if you can.",
+        "Yes, seven in the morning. There are fewer people around then, so it's easier to clean."
+      ],
+      "image": "illustrations/everyday_social_smiles_20/scene_014.png",
+      "source_image": "14.png"
+    },
+    {
+      "id": "social_015_eaten_cake",
+      "title": "The cake you were looking forward to",
+      "overview": "You share a fridge with your roommate. You planned to eat the cake you bought yesterday after finishing your tasks today. When you get home, your roommate brings it up from the kitchen.",
+      "purpose": "Wry smile｜Someone has eaten all the cake you saved for yourself without asking",
+      "dialogues": [
+        "That cake you bought yesterday was really good.",
+        "I saw it in the fridge just now and had a little.",
+        "There was only one bite left at the end, and it seemed silly to leave that, so I finished it.",
+        "Were you planning to eat it today?"
+      ],
+      "image": "illustrations/everyday_social_smiles_20/scene_015.png",
+      "source_image": "15.png"
+    },
+    {
+      "id": "social_016_borrowed_power_bank",
+      "title": "Five more minutes of charging",
+      "overview": "You and a friend are at a cafe, and you have lent them your power bank. You are about to leave to catch a train, but your own phone is also low on battery.",
+      "purpose": "Wry smile, polite smile｜You need your power bank too, but your friend asks to keep borrowing it",
+      "dialogues": [
+        "Are you leaving already?",
+        "I'm only at ten percent. Let me charge for five more minutes.",
+        "You've still got twenty percent. That should get you home, right?"
+      ],
+      "image": "illustrations/everyday_social_smiles_20/scene_016.jpg",
+      "source_image": "16.jpg"
+    },
+    {
+      "id": "social_017_sofa_for_trip",
+      "title": "Beds and a sofa",
+      "overview": "You are planning a short weekend trip with two friends. One of them has booked the accommodation and is showing you pictures of the room on their phone.",
+      "purpose": "Wry smile, polite smile｜Without discussing it, your friends have already assumed you alone will sleep on the sofa",
+      "dialogues": [
+        "The room's booked, and the location is convenient too.",
+        "There are only two beds, but there's a sofa.",
+        "Kobayashi and I will take the beds. You're okay with the sofa, right?",
+        "Don't you always say you can sleep anywhere?"
+      ],
+      "image": "illustrations/everyday_social_smiles_20/scene_017.png",
+      "source_image": "17.png"
+    },
+    {
+      "id": "social_018_shared_credit",
+      "title": "It becomes something you did together",
+      "overview": "A report you completed on your own receives praise at a meeting. Afterward, a coworker who previously gave you a small suggestion comes over to chat.",
+      "purpose": "Wry smile, polite smile｜A coworker who made only a small suggestion claims the report was a joint effort",
+      "dialogues": [
+        "That report went down well today.",
+        "Good thing I told you to change the title.",
+        "When the department head asked, I said we did it together.",
+        "Include me next time there's an opportunity like this, too."
+      ],
+      "image": "illustrations/everyday_social_smiles_20/scene_018.png",
+      "source_image": "18.png"
+    },
+    {
+      "id": "social_019_family_without_asking",
+      "title": "No need to ask because we are family",
+      "overview": "A family member is visiting your home. When you return to the living room, you see them using your new cup, with some freshly opened tea beside it.",
+      "purpose": "Wry smile, polite smile｜Someone uses your new things without asking or checking how to handle them, because you are family",
+      "dialogues": [
+        "This is a nice cup. I helped myself.",
+        "The tea hadn't been opened, so I opened it for you.",
+        "We're family, so I didn't think I needed to ask.",
+        "This cup can't go in the dishwasher? I've already put it in."
+      ],
+      "image": "illustrations/everyday_social_smiles_20/scene_019.jpg",
+      "source_image": "19.jpg"
+    },
+    {
+      "id": "social_020_group_photographer",
+      "title": "The person who always takes the photos",
+      "overview": "You and your friends have just arrived at a sightseeing spot. One friend hands you their phone while the others are already in position, ready for a photo.",
+      "purpose": "Wry smile, polite smile｜After praising your photography, your friends ask you to take everyone's pictures and put yours off until later",
+      "dialogues": [
+        "You're the best at taking photos. Could you take one of us?",
+        "Take another one horizontally. I want to post it online.",
+        "Then could you take a few individual shots of everyone too?",
+        "We'll take your photos on the way back."
+      ],
+      "image": "illustrations/everyday_social_smiles_20/scene_020.png",
+      "source_image": "20.png"
+    }
+  ],
+  "source_file": "combined_all_smile_scenarios_55_en.json",
+  "round_index": 5,
+  "round_count": 5,
+  "source_scene_range": [
+    45,
+    55
+  ]
+}

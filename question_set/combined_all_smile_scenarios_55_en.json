@@ -1,0 +1,951 @@
+{
+  "format": "scene_dialogue_v1",
+  "name": "Wry Smiles and Social Expressions: Complete English Set (55 Scenes)",
+  "language": "en-US",
+  "translation_source": "combined_all_smile_scenarios_55_zh.json",
+  "translation_note": "Scene IDs, image paths, dialogue counts and order match the Chinese and Japanese versions. Original Japanese teacher lines remain in source_line_original_ja. Notes on Japanese wordplay and specific terms are retained with the relevant scenes; no replacement jokes have been invented.",
+  "sources": [
+    {
+      "file": "combined_bitter_smile_teacher_scenarios_ja.json",
+      "name": "Everyday Wry Smiles and Teacher Examples (35 Scenes)",
+      "scene_count": 35
+    },
+    {
+      "file": "everyday_social_smiles_20_ja.json",
+      "name": "Everyday Wry Smiles and Social Smiles (20 Scenes)",
+      "scene_count": 20
+    }
+  ],
+  "scenes": [
+    {
+      "id": "bitter_001_izakaya_unpaid_bill",
+      "title": "A friend forgets to pay at the izakaya",
+      "overview": "You are eating with a friend you have not seen in a while at an ordinary izakaya. Several dishes are on the table. Your friend raises a glass and talks to you while looking at you.",
+      "purpose": "Wry smile｜After eating quite a lot and getting ready to leave, your friend realizes the bill has not been paid",
+      "image": "illustrations/natural_bitter_smile_scenarios/scene_001_izakaya_wallet.png",
+      "dialogues": [
+        "Come on, it's been ages. Let's take our time and have a drink.",
+        "I'm starting to feel a bit full.",
+        "Ah, I think I'm a little tipsy. Shall we head home soon?",
+        "Oh, wait. I don't think we've paid yet. Didn't you pay?"
+      ]
+    },
+    {
+      "id": "bitter_006_izakaya_extra_orders",
+      "title": "Remembering the extra dishes after getting full",
+      "overview": "You and a friend are eating at an ordinary izakaya. You have shared several dishes and are nearly ready to finish your meal. Your friend, sitting across from you, looks at you and starts talking.",
+      "purpose": "Wry smile｜Only after both of you are full do you learn that more dishes are still on the way",
+      "image": "illustrations/natural_bitter_smile_scenarios/scene_001_izakaya_wallet.png",
+      "dialogues": [
+        "Are you full? I'm about done.",
+        "Shall we get going, then?",
+        "Oh, wait. I ordered a few more things just now. Hang on.",
+        "Sorry, I think I ordered too much. Can you eat a bit more when it comes?"
+      ]
+    },
+    {
+      "id": "bitter_002_station_wrong_way",
+      "title": "Following a friend in a circle back to the station",
+      "overview": "You and a friend leave the station to go to a restaurant. Your friend says they have been there before and leads the way. After walking for over ten minutes, you come upon a familiar station entrance.",
+      "purpose": "Wry smile｜Your confident friend leads you straight back to the station you started from",
+      "image": "illustrations/natural_bitter_smile_scenarios/scene_002_station_wrong_way.png",
+      "dialogues": [
+        "This way. I've been here before. No need for a map.",
+        "Huh, didn't we pass this convenience store a moment ago?",
+        "...How did we end up back at the station?",
+        "Could you check the map after all? My phone's almost out of battery."
+      ]
+    },
+    {
+      "id": "bitter_003_mixed_reports",
+      "title": "A friend mixes two reports together",
+      "overview": "Before a meeting, you print two reports with different contents and leave them on a table in the lab while you get a drink. When you return, your friend has arranged the papers into a single stack and is handing it to you.",
+      "purpose": "Wry smile｜A friend tries to help by tidying up, but mixes two different reports together",
+      "image": "illustrations/natural_bitter_smile_scenarios/scene_003_mixed_reports.png",
+      "dialogues": [
+        "The papers got scattered. I saw them on the floor, so I picked them up and put them in page order for you.",
+        "Some had the same page numbers, so I put those together.",
+        "Oh, they're two different reports? I thought you'd printed the same thing twice.",
+        "The professor will be here any minute. I'll go save us seats. Come over once you've sorted them out."
+      ]
+    },
+    {
+      "id": "bitter_004_hobby_group_presentation",
+      "title": "A friend volunteers you for the next presentation",
+      "overview": "A small hobby meetup that you and a friend attend has just ended. While others pack up to leave, your friend comes over with a phone and starts talking about the next event.",
+      "purpose": "Wry smile｜A friend agrees on your behalf that you will give a talk, without asking you first",
+      "image": "illustrations/natural_bitter_smile_scenarios/scene_004_hobby_group_presentation.png",
+      "dialogues": [
+        "They were looking for someone to talk about a movie at the next meetup, so I suggested you.",
+        "I thought it would just be a few words, so I said yes for you.",
+        "But I just got a message saying they'd prefer about ten minutes, with slides.",
+        "Sorry, should I have asked you first?"
+      ]
+    },
+    {
+      "id": "bitter_005_matcha_preference",
+      "title": "A friend remembers your taste backwards",
+      "overview": "A friend comes to your home and takes two new desserts out of a bag, bought at a convenience store on the way. You previously told your friend that you do not particularly like matcha.",
+      "purpose": "Wry smile｜A friend remembers the flavor you mentioned, but confuses liking it with disliking it",
+      "image": "illustrations/natural_bitter_smile_scenarios/scene_005_matcha_preference.png",
+      "dialogues": [
+        "I saw this new dessert and brought some for you.",
+        "You mentioned matcha before, so I made a point of choosing the matcha flavor.",
+        "Oh, you don't like it? Sorry, all I remembered was the word matcha.",
+        "On the way here, I was feeling pretty pleased with myself for remembering."
+      ]
+    },
+    {
+      "id": "teacher_slide_001",
+      "title": "A friend urges you to eat a fish that looks like a pufferfish",
+      "overview": "You and a friend are fishing on a harbor breakwater. Your friend has caught a fish with a round head and spots on its body and is showing it to you.",
+      "purpose": "Wry smile｜The fish's appearance does not match your friend's confidence",
+      "image": "illustrations/teacher_examples/originals/image1.jpg",
+      "dialogues": [
+        "The fish are biting pretty well today.",
+        "Since we've caught it, let's cook it for dinner tonight.",
+        "This definitely isn't a pufferfish! Eat up!"
+      ],
+      "source_slide": 1,
+      "source_line": "This definitely isn't a pufferfish! Eat up!",
+      "teacher_dialogue_index": 3,
+      "dialogue_origins": [
+        "added",
+        "added",
+        "teacher"
+      ],
+      "source_visual_group": "teacher_01_fishing",
+      "source_line_original_ja": "これ絶対ふぐちゃうって！食おうぜ"
+    },
+    {
+      "id": "teacher_slide_002",
+      "title": "A homemade fish pie for your birthday",
+      "overview": "On your birthday, you visit a close friend at their home. Your friend serves you a large pie with a fish's head and tail sticking out. Parts of the surface are burnt black.",
+      "purpose": "Warmth, wry smile｜The birthday gesture is mixed with the appearance of the food",
+      "image": "illustrations/teacher_examples/originals/image2.jpg",
+      "dialogues": [
+        "I put a lot of care into making this for today.",
+        "Happy birthday! It's a little something from me."
+      ],
+      "source_slide": 2,
+      "source_line": "Happy birthday! It's a little something from me.",
+      "teacher_dialogue_index": 2,
+      "dialogue_origins": [
+        "added",
+        "teacher"
+      ],
+      "source_visual_group": "teacher_02_fish_pie",
+      "adaptation_note": "The original Japanese spelling \"気持\" was completed to \"気持ち\".",
+      "source_line_original_ja": "お誕生日おめでとう！わたしからの気持"
+    },
+    {
+      "id": "teacher_slide_003",
+      "title": "A neighbor suddenly asks about your favorite resistor",
+      "overview": "You are chatting with a man who lives nearby at the entrance to your apartment building. He has long hair streaked with gray, and his white T-shirt says \"Aum Shinrikyo.\"",
+      "purpose": "Confusion, social response｜Responding to an unexpected question",
+      "image": "illustrations/teacher_examples/originals/image3.jpg",
+      "dialogues": [
+        "By the way, can I ask you something?",
+        "Do you have a favorite resistor?"
+      ],
+      "source_slide": 3,
+      "source_line": "Do you have a favorite resistor?",
+      "teacher_dialogue_index": 2,
+      "dialogue_origins": [
+        "added",
+        "teacher"
+      ],
+      "source_visual_group": "teacher_03_neighbor",
+      "source_line_original_ja": "好きな抵抗器ってあります？"
+    },
+    {
+      "id": "teacher_slide_004",
+      "title": "A smell in the elevator",
+      "overview": "You and a coworker are riding the office elevator. Just before the doors open, your coworker suddenly pinches their nose and looks at you.",
+      "purpose": "Social response, wry smile｜Someone brings up a smell in a confined space",
+      "image": "illustrations/teacher_examples/originals/image4.jpg",
+      "dialogues": [
+        "Huh, do you smell something?",
+        "Is that... a fart...?"
+      ],
+      "source_slide": 4,
+      "source_line": "Is that... a fart...?",
+      "teacher_dialogue_index": 2,
+      "dialogue_origins": [
+        "added",
+        "teacher"
+      ],
+      "source_visual_group": "teacher_04_elevator_odor",
+      "source_line_original_ja": "なんか…オナラ臭くない…?"
+    },
+    {
+      "id": "teacher_slide_005",
+      "title": "The owner of a closing restaurant thanks you",
+      "overview": "You have heard that today is the last day of business at a restaurant you often visit, so you come for one last meal. The owner, who has run the place for years, hands you your usual set meal across the counter.",
+      "purpose": "Warmth, bitterness｜Saying goodbye to a familiar restaurant",
+      "image": "illustrations/teacher_examples/originals/image5.jpg",
+      "dialogues": [
+        "Here you go. Your usual is ready.",
+        "Thank you for coming here all these years..."
+      ],
+      "source_slide": 5,
+      "source_line": "Thank you for coming here all these years...",
+      "teacher_dialogue_index": 2,
+      "dialogue_origins": [
+        "added",
+        "teacher"
+      ],
+      "source_visual_group": "teacher_05_closing_diner",
+      "source_line_original_ja": "今まで来てくれてありがとねぇ…"
+    },
+    {
+      "id": "teacher_slide_006",
+      "title": "Mistaking a stranger for someone you know at the supermarket",
+      "overview": "While shopping at a supermarket, you see a woman from behind who looks like someone you know and call out, \"Long time no see!\" When she turns around, you realize you have never met her.",
+      "purpose": "Embarrassment, social response｜The moment you realize you have mistaken someone for someone else",
+      "image": "illustrations/teacher_examples/originals/image6.jpg",
+      "dialogues": [
+        "Who are you?!"
+      ],
+      "source_slide": 6,
+      "source_line": "Who are you?!",
+      "teacher_dialogue_index": 1,
+      "dialogue_origins": [
+        "teacher"
+      ],
+      "source_visual_group": "teacher_06_mistaken_shopper",
+      "source_line_original_ja": "誰よアンタ！"
+    },
+    {
+      "id": "teacher_slide_007",
+      "title": "Being handed the bill at a conveyor-belt sushi restaurant",
+      "overview": "You and your friends are at a conveyor-belt sushi restaurant. The empty plates are stacked several layers high. As you get ready to leave, a friend hands you the bill.",
+      "purpose": "Wry smile｜Being expected to pay a bill when nobody agreed beforehand who would cover it",
+      "image": "illustrations/teacher_examples/originals/image7.jpg",
+      "dialogues": [
+        "We all ate quite a lot, didn't we?",
+        "That was delicious! Thanks for treating us!"
+      ],
+      "source_slide": 7,
+      "source_line": "That was delicious! Thanks for treating us!",
+      "teacher_dialogue_index": 2,
+      "dialogue_origins": [
+        "added",
+        "teacher"
+      ],
+      "source_visual_group": "teacher_07_sushi_bill",
+      "source_line_original_ja": "美味しかった～！ご馳走様！"
+    },
+    {
+      "id": "teacher_slide_008",
+      "title": "A friend quietly points something out in the classroom",
+      "overview": "After class, you are chatting with a friend in the classroom. Your friend lowers their voice slightly and points toward the lower part of your clothing.",
+      "purpose": "Embarrassment｜Someone points out an oversight in your clothing",
+      "image": "illustrations/teacher_examples/originals/image8.png",
+      "dialogues": [
+        "Hey, come here a second. I'll say this quietly.",
+        "Your fly is open!"
+      ],
+      "source_slide": 8,
+      "source_line": "Your fly is open!",
+      "teacher_dialogue_index": 2,
+      "dialogue_origins": [
+        "added",
+        "teacher"
+      ],
+      "source_visual_group": "teacher_08_zipper_notice",
+      "source_line_original_ja": "君のチャック，開いてるで！"
+    },
+    {
+      "id": "teacher_slide_009",
+      "title": "An exaggerated thank-you after giving up your seat",
+      "overview": "On a crowded train, you give your seat to an older person. After sitting down, they put their palms together and look up at you.",
+      "purpose": "Warmth, embarrassment｜Receiving sincere thanks and an exaggerated form of address",
+      "image": "illustrations/teacher_examples/originals/image9.jpg",
+      "dialogues": [
+        "Being able to sit down is such a help.",
+        "Thank you for giving me your seat... Are you a god?"
+      ],
+      "source_slide": 9,
+      "source_line": "Thank you for giving me your seat... Are you a god?",
+      "teacher_dialogue_index": 2,
+      "dialogue_origins": [
+        "added",
+        "teacher"
+      ],
+      "source_visual_group": "teacher_09_train_seat",
+      "source_line_original_ja": "席を譲ってくれてありがとう…貴方，神様?"
+    },
+    {
+      "id": "teacher_slide_010",
+      "title": "A friend offers you a fish they caught",
+      "overview": "You and a friend are fishing on a harbor breakwater. Your friend holds up a fish with a round head and spots on its body, ready to give it to you.",
+      "purpose": "Warmth, wry smile｜Hesitating over whether to accept a well-meant gift",
+      "image": "illustrations/teacher_examples/originals/image1.jpg",
+      "dialogues": [
+        "We've caught quite a few fish today.",
+        "I caught two. You can have one!"
+      ],
+      "source_slide": 10,
+      "source_line": "I caught two. You can have one!",
+      "teacher_dialogue_index": 2,
+      "dialogue_origins": [
+        "added",
+        "teacher"
+      ],
+      "source_visual_group": "teacher_01_fishing",
+      "source_line_original_ja": "２匹釣れたから，１匹やるよ！"
+    },
+    {
+      "id": "teacher_slide_011",
+      "title": "A friend says the burnt pie is popular in Kyoto",
+      "overview": "You are eating at a close friend's home. Your friend serves a pie with a whole fish inside. Parts of the surface are burnt black.",
+      "purpose": "Wry smile｜The food's appearance does not match its claimed reputation",
+      "image": "illustrations/teacher_examples/originals/image2.jpg",
+      "dialogues": [
+        "Have you ever had a pie like this?",
+        "I hear this is really popular in Kyoto!"
+      ],
+      "source_slide": 11,
+      "source_line": "I hear this is really popular in Kyoto!",
+      "teacher_dialogue_index": 2,
+      "dialogue_origins": [
+        "added",
+        "teacher"
+      ],
+      "source_visual_group": "teacher_02_fish_pie",
+      "source_line_original_ja": "これ，京都で大人気なんだって！"
+    },
+    {
+      "id": "teacher_slide_012",
+      "title": "A neighbor asks about an unfamiliar word",
+      "overview": "You are chatting with a man who lives nearby at the entrance to your apartment building. His T-shirt says \"Aum Shinrikyo.\" He changes the subject and asks you a question.",
+      "purpose": "Confusion, social response｜Associations prompted by a word and the writing on his clothing",
+      "image": "illustrations/teacher_examples/originals/image3.jpg",
+      "dialogues": [
+        "By the way, there's something I wanted to ask you.",
+        "Do you know about \"poa\"?"
+      ],
+      "source_slide": 12,
+      "source_line": "Do you know about \"poa\"?",
+      "teacher_dialogue_index": 2,
+      "dialogue_origins": [
+        "added",
+        "teacher"
+      ],
+      "source_visual_group": "teacher_03_neighbor",
+      "translation_note": "The Japanese term \"ポア\" is transliterated as \"poa\" without adding a conceptual explanation.",
+      "source_line_original_ja": "ポアって知ってる？"
+    },
+    {
+      "id": "teacher_slide_013",
+      "title": "A friend says they have a pufferfish preparation license",
+      "overview": "A friend shows you a fish they caught on the breakwater and says they will cook it. Since it looks like a pufferfish, you ask whether they know how to prepare it.",
+      "purpose": "Wry smile｜A reassuring explanation followed by an unexpected addition",
+      "image": "illustrations/teacher_examples/originals/image1.jpg",
+      "dialogues": [
+        "Don't worry so much.",
+        "I have a license, you know.",
+        "I've got a license, so it's fine! I got it in elementary school."
+      ],
+      "source_slide": 13,
+      "source_line": "I've got a license, so it's fine! I got it in elementary school.",
+      "teacher_dialogue_index": 3,
+      "dialogue_origins": [
+        "added",
+        "added",
+        "teacher"
+      ],
+      "source_visual_group": "teacher_01_fishing",
+      "source_line_original_ja": "免許とったから大丈夫やって！ 小学生の時に"
+    },
+    {
+      "id": "teacher_slide_014",
+      "title": "A huge pot of food for your birthday",
+      "overview": "On your birthday, a close friend cooks for you at home. There is a small birthday cake on the table, and your friend brings over a huge pot of food with large chunks of vegetables.",
+      "purpose": "Warmth, wry smile｜A thoughtful birthday gesture and an enormous portion",
+      "image": "illustrations/teacher_examples/originals/image10.jpg",
+      "dialogues": [
+        "I made plenty today, so help yourself.",
+        "Happy birthday! Eat as much as you like!"
+      ],
+      "source_slide": 14,
+      "source_line": "Happy birthday! Eat as much as you like!",
+      "teacher_dialogue_index": 2,
+      "dialogue_origins": [
+        "added",
+        "teacher"
+      ],
+      "source_visual_group": "teacher_10_large_home_meal",
+      "source_line_original_ja": "誕生日おめでとう！いっぱい食べてね！"
+    },
+    {
+      "id": "teacher_slide_015",
+      "title": "Being asked who will pay at the izakaya",
+      "overview": "You and your friends have finished eating at an izakaya. The table is covered with empty plates and glasses. When it is time to leave, a friend looks at you as if waiting for an answer.",
+      "purpose": "Wry smile｜When asking about the bill, the other person already assumes you will pay",
+      "image": "illustrations/teacher_examples/originals/image11.jpg",
+      "dialogues": [
+        "We really ate a lot today.",
+        "You're... paying for this, right...?"
+      ],
+      "source_slide": 15,
+      "source_line": "You're... paying for this, right...?",
+      "teacher_dialogue_index": 2,
+      "dialogue_origins": [
+        "added",
+        "teacher"
+      ],
+      "source_visual_group": "teacher_11_izakaya_payment",
+      "source_line_original_ja": "ここは…払ってくれるんだよね…？"
+    },
+    {
+      "id": "teacher_slide_016",
+      "title": "There is more burnt fish pie available",
+      "overview": "At a close friend's home, your friend serves a large pie with a fish's head and tail sticking out. Parts of the surface are burnt black. Your friend is about to serve you a portion.",
+      "purpose": "Wry smile｜A well-meant invitation to eat and the burden of having another helping",
+      "image": "illustrations/teacher_examples/originals/image2.jpg",
+      "dialogues": [
+        "Will this much be enough to start with?",
+        "There's more, so you can have seconds!"
+      ],
+      "source_slide": 16,
+      "source_line": "There's more, so you can have seconds!",
+      "teacher_dialogue_index": 2,
+      "dialogue_origins": [
+        "added",
+        "teacher"
+      ],
+      "source_visual_group": "teacher_02_fish_pie",
+      "source_line_original_ja": "おかわり，あるからね！"
+    },
+    {
+      "id": "teacher_slide_017",
+      "title": "A sudden pufferfish pun while fishing",
+      "overview": "You and a friend are fishing at a harbor. Your friend holds up a fish that looks like a pufferfish, looks at it for a moment, then turns to you as if something has just occurred to them.",
+      "purpose": "Amusement, wry smile｜Responding to an unexpected pun",
+      "image": "illustrations/teacher_examples/originals/image1.jpg",
+      "dialogues": [
+        "I bet this pufferfish never thought it would get caught.",
+        "An unfortunate pufferfish!"
+      ],
+      "source_slide": 17,
+      "source_line": "An unfortunate pufferfish!",
+      "teacher_dialogue_index": 2,
+      "dialogue_origins": [
+        "added",
+        "teacher"
+      ],
+      "source_visual_group": "teacher_01_fishing",
+      "translation_note": "The original \"不遇なフグ！\" is a Japanese pun on \"fuguu\" (unfortunate) and \"fugu\" (pufferfish). The English retains the meaning but cannot preserve this Japanese sound-based pun; no replacement English joke is introduced.",
+      "source_line_original_ja": "不遇なフグ！"
+    },
+    {
+      "id": "teacher_slide_018",
+      "title": "A friend asks your opinion on fish-pie ingredients",
+      "overview": "At home, your friend serves you a pie with a whole fish inside. As you face the pie with its burnt-black surface, your friend asks what ingredients to use next time.",
+      "purpose": "Wry smile｜Before asking what you think of the food, your friend discusses ingredients for next time",
+      "image": "illustrations/teacher_examples/originals/image2.jpg",
+      "dialogues": [
+        "I want to try a different fish next time.",
+        "Which do you think would work better, horse mackerel or herring?"
+      ],
+      "source_slide": 18,
+      "source_line": "Which do you think would work better, horse mackerel or herring?",
+      "teacher_dialogue_index": 2,
+      "dialogue_origins": [
+        "added",
+        "teacher"
+      ],
+      "source_visual_group": "teacher_02_fish_pie",
+      "source_line_original_ja": "アジとニシンとどっちが合うと思う？"
+    },
+    {
+      "id": "teacher_slide_019",
+      "title": "The answer you get when asking about the T-shirt",
+      "overview": "You are chatting with a man at the entrance to your apartment building. His white T-shirt says \"Aum Shinrikyo.\" This catches your attention, so you ask him what the words mean.",
+      "purpose": "Confusion, wry smile｜The writing in front of you does not match his explanation",
+      "image": "illustrations/teacher_examples/originals/image3.jpg",
+      "dialogues": [
+        "Oh, you mean this T-shirt?",
+        "No! I mean the bird, a parrot!"
+      ],
+      "source_slide": 19,
+      "source_line": "No! I mean the bird, a parrot!",
+      "teacher_dialogue_index": 2,
+      "dialogue_origins": [
+        "added",
+        "teacher"
+      ],
+      "source_visual_group": "teacher_03_neighbor",
+      "translation_note": "Japanese \"オウム\" can mean parrot and also appears in the name \"オウム真理教\" (Aum Shinrikyo). The English words do not share this lexical connection.",
+      "source_line_original_ja": "違うよ！鳥のオウムだよ！"
+    },
+    {
+      "id": "teacher_slide_020",
+      "title": "A meal for your anniversary together",
+      "overview": "You and someone close to you are spending your shared anniversary at home. They have prepared a large pie with a fish's head and tail sticking out. Parts of the surface are burnt black.",
+      "purpose": "Warmth, wry smile｜The thought behind an anniversary meal and the food's appearance",
+      "image": "illustrations/teacher_examples/originals/image2.jpg",
+      "dialogues": [
+        "I wanted to put real care into cooking something myself today.",
+        "Because today's our anniversary... right!"
+      ],
+      "source_slide": 20,
+      "source_line": "Because today's our anniversary... right!",
+      "teacher_dialogue_index": 2,
+      "dialogue_origins": [
+        "added",
+        "teacher"
+      ],
+      "source_visual_group": "teacher_02_fish_pie",
+      "source_line_original_ja": "今日は二人の記念日だから…ね！"
+    },
+    {
+      "id": "teacher_slide_021",
+      "title": "Staring at the words on a T-shirt",
+      "overview": "You are chatting with a man at the entrance to your apartment building. Intrigued by the words \"Aum Shinrikyo\" on his T-shirt, you find yourself staring at them for a while.",
+      "purpose": "Embarrassment, wry smile｜Your gaze while reading is mistaken for something else",
+      "image": "illustrations/teacher_examples/originals/image3.jpg",
+      "dialogues": [
+        "Hey! Where are you looking?!"
+      ],
+      "source_slide": 21,
+      "source_line": "Hey! Where are you looking?!",
+      "teacher_dialogue_index": 1,
+      "dialogue_origins": [
+        "teacher"
+      ],
+      "source_visual_group": "teacher_03_neighbor",
+      "source_line_original_ja": "ちょっとぉ～どこ見てんのよォ！"
+    },
+    {
+      "id": "teacher_slide_022",
+      "title": "A friend makes lots of your favorite curry",
+      "overview": "You have arranged to eat at a friend's home. Your friend brings a large pot of curry with big chunks of vegetables and is about to place it in front of you.",
+      "purpose": "Warmth, wry smile｜Your preference has been remembered, but there is more food than you can finish",
+      "image": "illustrations/teacher_examples/originals/image10.jpg",
+      "dialogues": [
+        "I remember you saying you liked this.",
+        "You like curry, right? I made loads!"
+      ],
+      "source_slide": 22,
+      "source_line": "You like curry, right? I made loads!",
+      "teacher_dialogue_index": 2,
+      "dialogue_origins": [
+        "added",
+        "teacher"
+      ],
+      "source_visual_group": "teacher_10_large_home_meal",
+      "source_line_original_ja": "カレー，好きだよね！沢山作ったよ！"
+    },
+    {
+      "id": "teacher_slide_023",
+      "title": "A special stew to cheer you up",
+      "overview": "You mentioned feeling tired lately, so a friend has prepared a meal for you at home. The pot contains many ingredients of unusual sizes and colors.",
+      "purpose": "Warmth, wry smile｜A kind attempt to encourage you and an unfamiliar dish",
+      "image": "illustrations/teacher_examples/originals/image10.jpg",
+      "dialogues": [
+        "You said you've been a bit tired lately, so I tried making this.",
+        "It's my special stew! It'll perk you up!"
+      ],
+      "source_slide": 23,
+      "source_line": "It's my special stew! It'll perk you up!",
+      "teacher_dialogue_index": 2,
+      "dialogue_origins": [
+        "added",
+        "teacher"
+      ],
+      "source_visual_group": "teacher_10_large_home_meal",
+      "source_line_original_ja": "私の特製シチュー！元気が出るよ！"
+    },
+    {
+      "id": "teacher_slide_024",
+      "title": "A local man invites you to an event",
+      "overview": "At the entrance to your apartment building, you meet a man you know. His T-shirt says \"Aum Shinrikyo.\" He points toward a nearby building and starts talking to you.",
+      "purpose": "Social response, wry smile｜Being invited to an event you know little about",
+      "image": "illustrations/teacher_examples/originals/image3.jpg",
+      "dialogues": [
+        "Are you free in a little while?",
+        "There's an event over there. Come along!"
+      ],
+      "source_slide": 24,
+      "source_line": "There's an event over there. Come along!",
+      "teacher_dialogue_index": 2,
+      "dialogue_origins": [
+        "added",
+        "teacher"
+      ],
+      "source_visual_group": "teacher_03_neighbor",
+      "source_line_original_ja": "そこでイベントやってるんだけど，来てよ！"
+    },
+    {
+      "id": "teacher_slide_025",
+      "title": "He firmly denies looking like someone",
+      "overview": "You are chatting with a man with long hair and a beard at the entrance to your apartment building. The writing on his T-shirt also catches your attention, and you mention that he looks a little like someone you have seen on television.",
+      "purpose": "Confusion, wry smile｜A casual comment about resemblance meets a strong denial",
+      "image": "illustrations/teacher_examples/originals/image3.jpg",
+      "dialogues": [
+        "Huh? Who do you mean?",
+        "No, I absolutely don't!"
+      ],
+      "source_slide": 25,
+      "source_line": "No, I absolutely don't!",
+      "teacher_dialogue_index": 2,
+      "dialogue_origins": [
+        "added",
+        "teacher"
+      ],
+      "source_visual_group": "teacher_03_neighbor",
+      "source_line_original_ja": "いや，絶対，にてないって！"
+    },
+    {
+      "id": "teacher_slide_026",
+      "title": "Talking with a neighbor about favorite birds",
+      "overview": "You are chatting with a man who lives nearby at the entrance to your apartment building. His white T-shirt says \"Aum Shinrikyo,\" and the conversation turns to birds.",
+      "purpose": "Social response, confusion｜Associations prompted by bird preferences and the writing on his clothing",
+      "image": "illustrations/teacher_examples/originals/image3.jpg",
+      "dialogues": [
+        "Speaking of birds,",
+        "Tell me, what's your favorite bird?"
+      ],
+      "source_slide": 26,
+      "source_line": "Tell me, what's your favorite bird?",
+      "teacher_dialogue_index": 2,
+      "dialogue_origins": [
+        "added",
+        "teacher"
+      ],
+      "source_visual_group": "teacher_03_neighbor",
+      "source_line_original_ja": "好きな鳥教えて？"
+    },
+    {
+      "id": "teacher_slide_027",
+      "title": "A new neighbor introduces himself",
+      "overview": "At the entrance to your apartment building, you meet a man you have never seen before. He has long hair streaked with gray, and his white T-shirt says \"Aum Shinrikyo.\" He starts talking to you.",
+      "purpose": "Social response, confusion｜A first introduction and the other person's appearance",
+      "image": "illustrations/teacher_examples/originals/image3.jpg",
+      "dialogues": [
+        "I'm Akahara! I've just moved in next door!",
+        "It's nice to meet you."
+      ],
+      "source_slide": 27,
+      "source_line": "I'm Akahara! I've just moved in next door!",
+      "teacher_dialogue_index": 1,
+      "dialogue_origins": [
+        "teacher",
+        "added"
+      ],
+      "source_visual_group": "teacher_03_neighbor",
+      "source_line_original_ja": "隣に引っ越してきた赤原です！"
+    },
+    {
+      "id": "teacher_slide_028",
+      "title": "A neighbor asks which celebrity you resemble",
+      "overview": "You are chatting with a man who lives nearby at the entrance to your apartment building. He has long hair and a beard, and his T-shirt says \"Aum Shinrikyo.\" The conversation turns to the impressions people's looks make.",
+      "purpose": "Social response, confusion｜Being asked in casual conversation who you look like",
+      "image": "illustrations/teacher_examples/originals/image3.jpg",
+      "dialogues": [
+        "Do people you've just met ever say you look like someone?",
+        "Has anyone said you look like a celebrity?"
+      ],
+      "source_slide": 28,
+      "source_line": "Has anyone said you look like a celebrity?",
+      "teacher_dialogue_index": 2,
+      "dialogue_origins": [
+        "added",
+        "teacher"
+      ],
+      "source_visual_group": "teacher_03_neighbor",
+      "source_line_original_ja": "あなた，どんな有名人に似てるって言われます？"
+    },
+    {
+      "id": "teacher_slide_029",
+      "title": "A neighbor talks about his yoga hobby",
+      "overview": "You are chatting with a man who lives nearby at the entrance to your apartment building. His T-shirt says \"Aum Shinrikyo.\" You ask what he does on his days off.",
+      "purpose": "Social response, confusion｜An ordinary hobby and associations prompted by his appearance",
+      "image": "illustrations/teacher_examples/originals/image3.jpg",
+      "dialogues": [
+        "I get quite a bit of exercise on my days off, too.",
+        "My hobby is yoga!"
+      ],
+      "source_slide": 29,
+      "source_line": "My hobby is yoga!",
+      "teacher_dialogue_index": 2,
+      "dialogue_origins": [
+        "added",
+        "teacher"
+      ],
+      "source_visual_group": "teacher_03_neighbor",
+      "source_line_original_ja": "ヨガが趣味なんですよ～"
+    },
+    {
+      "id": "social_001_group_photo",
+      "title": "A group photo already shared in the chat",
+      "overview": "After a gathering, a friend comes over with their phone to show you the group photo everyone just took.",
+      "purpose": "Wry smile, polite smile｜A photo with your eyes closed has already been shared, and your friend suggests keeping it",
+      "dialogues": [
+        "This one came out well. Everyone's looking at the camera.",
+        "Except you happened to have your eyes closed.",
+        "I've already sent it to the group... But everyone else looks good, so we can leave it, right?"
+      ],
+      "image": "illustrations/everyday_social_smiles_20/scene_001.png",
+      "source_image": "1.png"
+    },
+    {
+      "id": "social_002_folded_book",
+      "title": "A new book with plenty of folded corners",
+      "overview": "You lent a friend a book you had just bought. A week later, your friend returns it, flipping through the pages and telling you what they thought.",
+      "purpose": "Wry smile｜With good intentions, your friend has folded down the corners of many pages in your new book",
+      "dialogues": [
+        "This is a really good book. I've finished it already.",
+        "I folded down the corners wherever I found something interesting.",
+        "There are quite a few, but it'll make those parts easier for you to find."
+      ],
+      "image": "illustrations/everyday_social_smiles_20/scene_002.jpg",
+      "source_image": "2.jpg"
+    },
+    {
+      "id": "social_003_expired_coupon",
+      "title": "A coupon saved especially for you",
+      "overview": "During your lunch break, you are about to go to a nearby drugstore with a coworker. Your coworker takes a coupon out of their wallet and hands it to you.",
+      "purpose": "Wry smile｜A coupon kindly saved for you has already expired",
+      "dialogues": [
+        "I've got a ten-percent-off coupon. We can use it when we get there.",
+        "...Wait, I think it expired yesterday.",
+        "I hadn't used it because I was saving it for you."
+      ],
+      "image": "illustrations/everyday_social_smiles_20/scene_003.png",
+      "source_image": "3.png"
+    },
+    {
+      "id": "social_004_unconfirmed_reservation",
+      "title": "An unconfirmed reservation",
+      "overview": "On the weekend, you and a friend arrive at a restaurant that usually has a line. Your friend said they had made a reservation and is now looking for the details on their phone.",
+      "purpose": "Wry smile｜You thought you had a reservation, but only discover on arrival that it was never confirmed",
+      "dialogues": [
+        "Here we are. I booked last week, so we won't have to wait today.",
+        "Hang on, let me find the reservation email.",
+        "Huh, why is it still on the \"Confirm reservation\" page... Did I forget the last click?",
+        "Well, we're here now. Let's ask. Maybe they still have a table."
+      ],
+      "image": "illustrations/everyday_social_smiles_20/scene_004.jpg",
+      "source_image": "4.jpg"
+    },
+    {
+      "id": "social_005_late_friend_coffee",
+      "title": "A friend buys coffee before showing up late",
+      "overview": "You arranged to meet a friend at the station exit. After you have waited forty minutes, your friend finally appears with a takeaway coffee in hand.",
+      "purpose": "Wry smile, polite smile｜The person who kept you waiting bought their own drink first, then advises you how to wait",
+      "dialogues": [
+        "Sorry, I got held up on the way.",
+        "There was hardly any line at that coffee shop, so I got myself one.",
+        "Didn't you get a coffee? I thought you liked that place.",
+        "Next time, you can sit in the cafe first. You don't have to stand here waiting."
+      ],
+      "image": "illustrations/everyday_social_smiles_20/scene_005.png",
+      "source_image": "5.png"
+    },
+    {
+      "id": "social_006_moving_help",
+      "title": "A move that was supposed to involve just two boxes",
+      "overview": "A friend is moving and asks for a little help. You arrive at their home at the agreed time, and your friend is sorting out the things to move.",
+      "purpose": "Wry smile｜Expecting a small favor, you arrive to find you are also being asked to carry furniture and climb stairs",
+      "dialogues": [
+        "Thanks for coming. It's mainly these two boxes.",
+        "There's this table too. I don't think I can carry it on my own.",
+        "The new place is on the fifth floor, with no elevator.",
+        "You've always been pretty fit. That should be fine, right?"
+      ],
+      "image": "illustrations/everyday_social_smiles_20/scene_006.png",
+      "source_image": "6.png"
+    },
+    {
+      "id": "social_007_cleanup_alone",
+      "title": "A friend who was supposed to help clean up",
+      "overview": "You and your friends have eaten in a borrowed activity room. The others leave one by one, and you and the last remaining friend start clearing the food containers and cups from the table.",
+      "purpose": "Wry smile, polite smile｜The person who was going to clean up with you leaves first and hands the remaining work to you",
+      "dialogues": [
+        "Today was fun. Let's head home once we've cleaned up.",
+        "Oh, I'll miss my train if I don't leave now. I've got to go.",
+        "Could you take this rubbish downstairs while you're at it? I'll buy you a drink next time."
+      ],
+      "image": "illustrations/everyday_social_smiles_20/scene_007.jpg",
+      "source_image": "7.jpg"
+    },
+    {
+      "id": "social_008_bent_umbrella",
+      "title": "The returned umbrella",
+      "overview": "A few days ago, it suddenly rained and you lent a friend the umbrella you usually use. Today, when you meet at the building entrance, your friend returns it.",
+      "purpose": "Wry smile｜Your umbrella is returned damaged, but your friend says it still works",
+      "dialogues": [
+        "Thanks for lending me your umbrella the other day. It really helped.",
+        "The wind was so strong, though, that one of the ribs got bent.",
+        "But it still opens, so it should still keep the rain off."
+      ],
+      "image": "illustrations/everyday_social_smiles_20/scene_008.png",
+      "source_image": "8.png"
+    },
+    {
+      "id": "social_009_short_haircut",
+      "title": "A haircut shorter than expected",
+      "overview": "You have just had your hair cut at a salon. The hairdresser holds up a hand mirror to show you the back. Before the haircut, you showed them a photo of the length you wanted to keep.",
+      "purpose": "Wry smile, polite smile｜Your hair is shorter than requested, but the hairdresser explains it will be right once it grows back",
+      "dialogues": [
+        "Here's the back. It looks much neater, doesn't it?",
+        "It is a little shorter than the photo you showed me, though.",
+        "After about a month, it should be about the same length as in the photo."
+      ],
+      "image": "illustrations/everyday_social_smiles_20/scene_009.png",
+      "source_image": "9.png"
+    },
+    {
+      "id": "social_010_full_price_jacket",
+      "title": "The jacket that is not on sale",
+      "overview": "You are trying on a jacket in a clothing store. There is a sale sign nearby, and the shop assistant has just brought you the right size.",
+      "purpose": "Wry smile, polite smile｜You thought the item was on sale, but learn it is excluded as the assistant suggests checking out",
+      "dialogues": [
+        "That's just the right size. It looks great on you.",
+        "The thirty-percent discount you mentioned only applies to the items on that rack beside us, though.",
+        "This one is full price. Shall I take it to the checkout for you?"
+      ],
+      "image": "illustrations/everyday_social_smiles_20/scene_010.jpg",
+      "source_image": "10.jpg"
+    },
+    {
+      "id": "social_011_drama_spoiler",
+      "title": "An accidentally revealed TV ending",
+      "overview": "You recently started watching a mystery series and have reached episode three. Your friend has already finished it and enthusiastically brings it up when you meet.",
+      "purpose": "Wry smile｜Your friend reveals a key plot point in a show you were looking forward to watching",
+      "dialogues": [
+        "You've finally started watching that show!",
+        "It gets even better later, especially when you find out that the friend is actually the killer.",
+        "...You haven't got to that part yet, have you?"
+      ],
+      "image": "illustrations/everyday_social_smiles_20/scene_011.png",
+      "source_image": "11.png"
+    },
+    {
+      "id": "social_012_cancelled_meeting",
+      "title": "The task that replaces a canceled meeting",
+      "overview": "After a busy morning, you have finally finished preparing the materials for the afternoon's regular meeting. A coworker sees a notification in the group chat and comes over to your desk.",
+      "purpose": "Wry smile｜Just as you feel relieved that a meeting is canceled, you learn it has been replaced by a recorded report due that day",
+      "dialogues": [
+        "Good news, this afternoon's meeting is canceled.",
+        "But everyone has to record a work update and send it in before the end of today.",
+        "The notice says yours needs to be ten minutes long."
+      ],
+      "image": "illustrations/everyday_social_smiles_20/scene_012.png",
+      "source_image": "12.png"
+    },
+    {
+      "id": "social_013_renovation_finished",
+      "title": "The renovation is over, but...",
+      "overview": "Your next-door neighbor has been renovating for a while, and the noise has often woken you on weekend mornings. Today, you meet that neighbor in the apartment hallway, and they greet you.",
+      "purpose": "Wry smile, polite smile｜Just as you feel relieved that the renovation is finished, you learn furniture will be moved in on a weekend morning",
+      "dialogues": [
+        "I'm so sorry about all the noise lately. The renovation is finished now.",
+        "We do have furniture arriving on Sunday morning, though.",
+        "They said around eight, so there might still be a bit of noise while they move it in."
+      ],
+      "image": "illustrations/everyday_social_smiles_20/scene_013.jpg",
+      "source_image": "13.jpg"
+    },
+    {
+      "id": "social_014_early_cleaning",
+      "title": "A cleanup that takes only thirty minutes",
+      "overview": "Another resident of your apartment building invites you to help clean the communal areas. They say there is not much work and show you a notice with the meeting time.",
+      "purpose": "Wry smile, polite smile｜What sounds like a brief favor turns out to require gathering early on a day off",
+      "dialogues": [
+        "If everyone comes, we can finish in thirty minutes.",
+        "We start at seven on Sunday. Please join us if you can.",
+        "Yes, seven in the morning. There are fewer people around then, so it's easier to clean."
+      ],
+      "image": "illustrations/everyday_social_smiles_20/scene_014.png",
+      "source_image": "14.png"
+    },
+    {
+      "id": "social_015_eaten_cake",
+      "title": "The cake you were looking forward to",
+      "overview": "You share a fridge with your roommate. You planned to eat the cake you bought yesterday after finishing your tasks today. When you get home, your roommate brings it up from the kitchen.",
+      "purpose": "Wry smile｜Someone has eaten all the cake you saved for yourself without asking",
+      "dialogues": [
+        "That cake you bought yesterday was really good.",
+        "I saw it in the fridge just now and had a little.",
+        "There was only one bite left at the end, and it seemed silly to leave that, so I finished it.",
+        "Were you planning to eat it today?"
+      ],
+      "image": "illustrations/everyday_social_smiles_20/scene_015.png",
+      "source_image": "15.png"
+    },
+    {
+      "id": "social_016_borrowed_power_bank",
+      "title": "Five more minutes of charging",
+      "overview": "You and a friend are at a cafe, and you have lent them your power bank. You are about to leave to catch a train, but your own phone is also low on battery.",
+      "purpose": "Wry smile, polite smile｜You need your power bank too, but your friend asks to keep borrowing it",
+      "dialogues": [
+        "Are you leaving already?",
+        "I'm only at ten percent. Let me charge for five more minutes.",
+        "You've still got twenty percent. That should get you home, right?"
+      ],
+      "image": "illustrations/everyday_social_smiles_20/scene_016.jpg",
+      "source_image": "16.jpg"
+    },
+    {
+      "id": "social_017_sofa_for_trip",
+      "title": "Beds and a sofa",
+      "overview": "You are planning a short weekend trip with two friends. One of them has booked the accommodation and is showing you pictures of the room on their phone.",
+      "purpose": "Wry smile, polite smile｜Without discussing it, your friends have already assumed you alone will sleep on the sofa",
+      "dialogues": [
+        "The room's booked, and the location is convenient too.",
+        "There are only two beds, but there's a sofa.",
+        "Kobayashi and I will take the beds. You're okay with the sofa, right?",
+        "Don't you always say you can sleep anywhere?"
+      ],
+      "image": "illustrations/everyday_social_smiles_20/scene_017.png",
+      "source_image": "17.png"
+    },
+    {
+      "id": "social_018_shared_credit",
+      "title": "It becomes something you did together",
+      "overview": "A report you completed on your own receives praise at a meeting. Afterward, a coworker who previously gave you a small suggestion comes over to chat.",
+      "purpose": "Wry smile, polite smile｜A coworker who made only a small suggestion claims the report was a joint effort",
+      "dialogues": [
+        "That report went down well today.",
+        "Good thing I told you to change the title.",
+        "When the department head asked, I said we did it together.",
+        "Include me next time there's an opportunity like this, too."
+      ],
+      "image": "illustrations/everyday_social_smiles_20/scene_018.png",
+      "source_image": "18.png"
+    },
+    {
+      "id": "social_019_family_without_asking",
+      "title": "No need to ask because we are family",
+      "overview": "A family member is visiting your home. When you return to the living room, you see them using your new cup, with some freshly opened tea beside it.",
+      "purpose": "Wry smile, polite smile｜Someone uses your new things without asking or checking how to handle them, because you are family",
+      "dialogues": [
+        "This is a nice cup. I helped myself.",
+        "The tea hadn't been opened, so I opened it for you.",
+        "We're family, so I didn't think I needed to ask.",
+        "This cup can't go in the dishwasher? I've already put it in."
+      ],
+      "image": "illustrations/everyday_social_smiles_20/scene_019.jpg",
+      "source_image": "19.jpg"
+    },
+    {
+      "id": "social_020_group_photographer",
+      "title": "The person who always takes the photos",
+      "overview": "You and your friends have just arrived at a sightseeing spot. One friend hands you their phone while the others are already in position, ready for a photo.",
+      "purpose": "Wry smile, polite smile｜After praising your photography, your friends ask you to take everyone's pictures and put yours off until later",
+      "dialogues": [
+        "You're the best at taking photos. Could you take one of us?",
+        "Take another one horizontally. I want to post it online.",
+        "Then could you take a few individual shots of everyone too?",
+        "We'll take your photos on the way back."
+      ],
+      "image": "illustrations/everyday_social_smiles_20/scene_020.png",
+      "source_image": "20.png"
+    }
+  ]
+}
